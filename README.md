@@ -6,7 +6,7 @@ PaidSync connects Cursor to your own Google Ads, Meta (Facebook and Instagram), 
 
 ## Install in Cursor
 
-1. Open **Customize** in the Cursor sidebar, search for **PaidSync.ai** and click **Install** (project or user scope). You can also find it on the [Cursor marketplace](https://cursor.com/marketplace).
+1. Open **Customize** in the Cursor sidebar, search for **PaidSync.ai** and click **Install** (project or user scope). Until the listing is live, use the setup without the marketplace below.
 2. Cursor opens PaidSync's sign-in in your browser. Sign in, or create an account (the free plan needs no card), then connect the ad accounts you want to use.
 3. Ask something like "Find wasted spend in my Google Ads account this month."
 
