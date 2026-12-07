@@ -1,8 +1,8 @@
 {
   "name": "paidsync",
   "displayName": "PaidSync.ai",
-  "version": "1.3.0",
-  "description": "AI ad agent for Google Ads, Facebook and Instagram ads, LinkedIn, TikTok, Microsoft (Bing), Snapchat, Reddit, Pinterest, X and ChatGPT Ads. Audit accounts, find wasted spend, launch and optimize PPC and paid social campaigns, and report ROAS across every channel in one place, with GA4 and Tag Manager tracking built in. Every change waits for your approval.",
+  "version": "1.3.1",
+  "description": "Find wasted spend and manage Google Ads, Meta Ads, LinkedIn Ads and more from Cursor. Audit accounts, launch campaigns with your approval and report across TikTok Ads and Microsoft Ads.",
   "author": {
     "name": "PaidSync",
     "email": "support@paidsync.ai"
@@ -36,9 +36,13 @@
     "campaign management",
     "ga4",
     "google tag manager",
+    "paid ads",
+    "wasted spend",
+    "ppc audit",
+    "ad reporting",
     "mcp"
   ],
-  "category": "sales",
+  "category": "marketing",
   "tags": [
     "advertising",
     "marketing",
