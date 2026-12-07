@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- Store listing copy: shorter description that names each ad platform, category set to marketing, more search keywords.
+
 ## 1.3.0
 
 - README rewritten for Cursor: install from the marketplace or with `mcp.json`, a capabilities table, what the plugin adds, and a network and execution surface section. Claude Code steps moved lower down.
