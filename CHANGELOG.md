@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.2
+
+- Store description now leads with what the plugin does (campaign management, keyword research, ad copy, bidding) and names each ad platform; more search keywords.
+
 ## 1.3.1
 
 - Store listing copy: shorter description that names each ad platform, category set to marketing, more search keywords.

@@ -1,8 +1,8 @@
 {
   "name": "paidsync",
   "displayName": "PaidSync.ai",
-  "version": "1.3.1",
-  "description": "Find wasted spend and manage Google Ads, Meta Ads, LinkedIn Ads and more from Cursor. Audit accounts, launch campaigns with your approval and report across TikTok Ads and Microsoft Ads.",
+  "version": "1.3.2",
+  "description": "Campaign management, keyword research, ad copy and bidding for Google Ads, Meta Ads (Facebook, Instagram), LinkedIn Ads and TikTok Ads. Also Microsoft Ads, Snapchat Ads and ChatGPT Ads, plus budgets, PPC audits, ROAS reporting, GA4 and Tag Manager, from Cursor.",
   "author": {
     "name": "PaidSync",
     "email": "support@paidsync.ai"
@@ -40,6 +40,10 @@
     "wasted spend",
     "ppc audit",
     "ad reporting",
+    "keyword research",
+    "ad copy",
+    "bidding",
+    "roas reporting",
     "mcp"
   ],
   "category": "marketing",
