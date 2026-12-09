@@ -1,6 +1,6 @@
 ---
 name: paidsync-google-ads
-description: Manage Google Ads with PaidSync: search, Performance Max and Shopping reporting, keywords, search terms, negatives, responsive search ads, budgets, bidding and Manager (MCC) accounts, plus custom GAQL queries. Use for anything on Google Ads, AdWords, Google search ads or PPC on Google.
+description: "Manage Google Ads with PaidSync: search, Performance Max and Shopping reporting, keywords, search terms, negatives, responsive search ads, budgets, bidding and Manager (MCC) accounts, plus custom GAQL queries. Use for anything on Google Ads, AdWords, Google search ads or PPC on Google."
 ---
 
 # Google Ads

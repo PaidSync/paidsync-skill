@@ -1,6 +1,6 @@
 ---
 name: paidsync-ad-copy
-description: Write and refresh ad copy with PaidSync for Google and Microsoft responsive search ads, Meta, LinkedIn and TikTok: headlines, descriptions and primary text inside each platform's character limits, based on what already performs in the account. Use for ad copy, headlines, new ads or refreshing tired creative.
+description: "Write and refresh ad copy with PaidSync for Google and Microsoft responsive search ads, Meta, LinkedIn and TikTok: headlines, descriptions and primary text inside each platform's character limits, based on what already performs in the account. Use for ad copy, headlines, new ads or refreshing tired creative."
 ---
 
 # Ad copy

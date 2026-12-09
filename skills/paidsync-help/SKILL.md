@@ -1,6 +1,6 @@
 ---
 name: paidsync-help
-description: Answer questions about PaidSync itself: what it can do, supported platforms and AI apps, plans and limits, connecting accounts, security and privacy, and troubleshooting, using PaidSync's official pages instead of guessing. Use when the user asks about PaidSync, its pricing, limits, setup or an error from PaidSync.
+description: "Answer questions about PaidSync itself: what it can do, supported platforms and AI apps, plans and limits, connecting accounts, security and privacy, and troubleshooting, using PaidSync's official pages instead of guessing. Use when the user asks about PaidSync, its pricing, limits, setup or an error from PaidSync."
 ---
 
 # PaidSync help

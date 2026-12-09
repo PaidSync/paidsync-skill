@@ -1,6 +1,6 @@
 ---
 name: paidsync-setup
-description: Connect PaidSync and the user's ad accounts: sign in to the PaidSync MCP server, link each ad platform through OAuth with its connect tool, and choose the active account. Use when the user is starting out, asks what is connected, or a platform is missing.
+description: "Connect PaidSync and the user's ad accounts: sign in to the PaidSync MCP server, link each ad platform through OAuth with its connect tool, and choose the active account. Use when the user is starting out, asks what is connected, or a platform is missing."
 ---
 
 # Setup and connections

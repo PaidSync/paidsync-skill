@@ -1,6 +1,6 @@
 ---
 name: paidsync-tiktok-ads
-description: Manage TikTok Ads with PaidSync: campaigns, ad groups, ads, audiences, budgets and video creative performance, with advertiser switching for agencies. Use for anything on TikTok ads or TikTok for Business.
+description: "Manage TikTok Ads with PaidSync: campaigns, ad groups, ads, audiences, budgets and video creative performance, with advertiser switching for agencies. Use for anything on TikTok ads or TikTok for Business."
 ---
 
 # TikTok Ads

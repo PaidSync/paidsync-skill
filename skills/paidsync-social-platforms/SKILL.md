@@ -1,6 +1,6 @@
 ---
 name: paidsync-social-platforms
-description: Manage Snapchat Ads, Reddit Ads, Pinterest Ads and X (Twitter) Ads with PaidSync: performance, budgets, pauses and new ads on each. Use for anything on Snapchat, Reddit, Pinterest or X / Twitter advertising.
+description: "Manage Snapchat Ads, Reddit Ads, Pinterest Ads and X (Twitter) Ads with PaidSync: performance, budgets, pauses and new ads on each. Use for anything on Snapchat, Reddit, Pinterest or X / Twitter advertising."
 ---
 
 # Snapchat, Reddit, Pinterest and X Ads

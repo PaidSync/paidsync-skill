@@ -1,6 +1,6 @@
 ---
 name: paidsync-meta-ads
-description: Manage Meta Ads (Facebook and Instagram ads) with PaidSync: campaigns, ad sets, ads, audiences, placements, budgets and creative performance, including Business Manager accounts. Use for anything on Facebook ads, Instagram ads, Meta, FB ads or paid social on Meta.
+description: "Manage Meta Ads (Facebook and Instagram ads) with PaidSync: campaigns, ad sets, ads, audiences, placements, budgets and creative performance, including Business Manager accounts. Use for anything on Facebook ads, Instagram ads, Meta, FB ads or paid social on Meta."
 ---
 
 # Meta Ads (Facebook and Instagram)

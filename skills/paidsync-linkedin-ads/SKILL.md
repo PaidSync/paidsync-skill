@@ -1,6 +1,6 @@
 ---
 name: paidsync-linkedin-ads
-description: Manage LinkedIn Ads with PaidSync: campaign groups, campaigns, creatives, B2B targeting by job title, company and industry, lead gen performance and budgets. Use for anything on LinkedIn ads, B2B paid social, or LinkedIn Campaign Manager.
+description: "Manage LinkedIn Ads with PaidSync: campaign groups, campaigns, creatives, B2B targeting by job title, company and industry, lead gen performance and budgets. Use for anything on LinkedIn ads, B2B paid social, or LinkedIn Campaign Manager."
 ---
 
 # LinkedIn Ads

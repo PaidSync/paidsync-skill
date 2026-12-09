@@ -1,6 +1,6 @@
 ---
 name: paidsync-chatgpt-ads
-description: Manage ChatGPT Ads (OpenAI ads) with PaidSync: connect the account, read spend and results, and manage campaigns next to Google and Meta. Use for anything on ChatGPT ads or advertising inside ChatGPT.
+description: "Manage ChatGPT Ads (OpenAI ads) with PaidSync: connect the account, read spend and results, and manage campaigns next to Google and Meta. Use for anything on ChatGPT ads or advertising inside ChatGPT."
 ---
 
 # ChatGPT Ads

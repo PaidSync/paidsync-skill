@@ -1,6 +1,6 @@
 ---
 name: paidsync-tool-discovery
-description: How to find and call any of PaidSync's platform tools correctly: list the catalog per platform with paidsync_context, read a tool's exact inputs with paidsync_tool_detail, run it inside paidsync_exec, and handle success:false replies that carry a FIX instruction. Use before calling any PaidSync platform tool you have not used in this session.
+description: "How to find and call any of PaidSync's platform tools correctly: list the catalog per platform with paidsync_context, read a tool's exact inputs with paidsync_tool_detail, run it inside paidsync_exec, and handle success:false replies that carry a FIX instruction. Use before calling any PaidSync platform tool you have not used in this session."
 ---
 
 # Finding and calling PaidSync tools

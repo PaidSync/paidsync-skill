@@ -1,6 +1,6 @@
 ---
 name: paidsync-keyword-research
-description: Research search keywords with PaidSync using Google's Keyword Planner data: search volume and competition for the user's own country and language, grouped into ad groups with match types and negatives. Use for keyword ideas, keyword research, search volume or planning a new search campaign.
+description: "Research search keywords with PaidSync using Google's Keyword Planner data: search volume and competition for the user's own country and language, grouped into ad groups with match types and negatives. Use for keyword ideas, keyword research, search volume or planning a new search campaign."
 ---
 
 # Keyword research

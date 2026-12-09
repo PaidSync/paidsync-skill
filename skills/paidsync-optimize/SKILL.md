@@ -1,6 +1,6 @@
 ---
 name: paidsync-optimize
-description: Optimize live campaigns with PaidSync: shift budget to what converts, adjust bids and bid strategies, pause underperformers and scale winners, each change drafted with before and after values and applied only after approval. Use when the user asks to optimize, improve ROAS or CPA, scale, reallocate budget, or pause losers.
+description: "Optimize live campaigns with PaidSync: shift budget to what converts, adjust bids and bid strategies, pause underperformers and scale winners, each change drafted with before and after values and applied only after approval. Use when the user asks to optimize, improve ROAS or CPA, scale, reallocate budget, or pause losers."
 ---
 
 # Optimize
