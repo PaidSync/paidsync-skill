@@ -1,6 +1,6 @@
 ---
 name: paidsync-launch-campaign
-description: Plan and launch a new ad campaign with PaidSync on Google Ads, Meta, LinkedIn, TikTok or Microsoft: goal, budget, targeting, bidding, ads and tracking, built as a draft the user approves before anything goes live. Use when the user wants to create, launch, set up or build a campaign.
+description: "Plan and launch a new ad campaign with PaidSync on Google Ads, Meta, LinkedIn, TikTok or Microsoft: goal, budget, targeting, bidding, ads and tracking, built as a draft the user approves before anything goes live. Use when the user wants to create, launch, set up or build a campaign."
 ---
 
 # Launch a campaign

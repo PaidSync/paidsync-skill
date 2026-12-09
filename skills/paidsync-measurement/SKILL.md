@@ -1,6 +1,6 @@
 ---
 name: paidsync-measurement
-description: Set up and check conversion tracking with PaidSync across Google Analytics 4, Google Tag Manager, Search Console and Merchant Center: conversion events, tags, triggers, product feeds, and whether ad platforms are receiving conversions. Use for GA4, GTM, conversion tracking, tags, pixels, Search Console or Merchant Center work.
+description: "Set up and check conversion tracking with PaidSync across Google Analytics 4, Google Tag Manager, Search Console and Merchant Center: conversion events, tags, triggers, product feeds, and whether ad platforms are receiving conversions. Use for GA4, GTM, conversion tracking, tags, pixels, Search Console or Merchant Center work."
 ---
 
 # Measurement and tracking

@@ -1,6 +1,6 @@
 ---
 name: paidsync-cross-platform-report
-description: Build one cross-platform performance report with PaidSync across Google Ads, Meta, LinkedIn, TikTok, Microsoft, Snapchat, Reddit, Pinterest, X and ChatGPT Ads: spend, conversions, CPA and ROAS side by side, with what changed and why. Use for weekly or monthly reporting, client reports, or comparing channels.
+description: "Build one cross-platform performance report with PaidSync across Google Ads, Meta, LinkedIn, TikTok, Microsoft, Snapchat, Reddit, Pinterest, X and ChatGPT Ads: spend, conversions, CPA and ROAS side by side, with what changed and why. Use for weekly or monthly reporting, client reports, or comparing channels."
 ---
 
 # Cross-platform report

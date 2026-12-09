@@ -1,6 +1,6 @@
 ---
 name: paidsync-brand-workspace
-description: Set up a brand workspace for PaidSync in this folder: a PAIDSYNC.md file with the brand, its ad accounts per platform, goals such as target CPA or ROAS, markets, currency and approval rules, so every session starts with the right accounts and targets. Use on first run in a client or brand folder, or to update it.
+description: "Set up a brand workspace for PaidSync in this folder: a PAIDSYNC.md file with the brand, its ad accounts per platform, goals such as target CPA or ROAS, markets, currency and approval rules, so every session starts with the right accounts and targets. Use on first run in a client or brand folder, or to update it."
 ---
 
 # Brand workspace

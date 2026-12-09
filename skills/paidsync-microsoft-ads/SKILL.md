@@ -1,6 +1,6 @@
 ---
 name: paidsync-microsoft-ads
-description: Manage Microsoft Advertising (Bing Ads) with PaidSync: search campaigns, keywords, search terms, budgets and bids, and comparison with Google Ads. Use for anything on Microsoft Ads, Bing Ads or Bing search advertising.
+description: "Manage Microsoft Advertising (Bing Ads) with PaidSync: search campaigns, keywords, search terms, budgets and bids, and comparison with Google Ads. Use for anything on Microsoft Ads, Bing Ads or Bing search advertising."
 ---
 
 # Microsoft Advertising (Bing Ads)

@@ -1,6 +1,6 @@
 ---
 name: paidsync-account-audit
-description: Run a full paid media audit with PaidSync: account structure, tracking, budgets, bidding, search terms, creative and wasted spend, with findings ranked by money at stake. Use when the user asks to audit, review, health-check or diagnose an ad account on Google Ads, Meta, LinkedIn, TikTok, Microsoft or any connected platform.
+description: "Run a full paid media audit with PaidSync: account structure, tracking, budgets, bidding, search terms, creative and wasted spend, with findings ranked by money at stake. Use when the user asks to audit, review, health-check or diagnose an ad account on Google Ads, Meta, LinkedIn, TikTok, Microsoft or any connected platform."
 ---
 
 # Account audit
