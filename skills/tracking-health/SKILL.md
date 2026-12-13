@@ -16,8 +16,10 @@ set up the ones that are missing.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -37,10 +39,11 @@ set up the ones that are missing.
 - Never add up conversions across platforms or attribution windows. Show
   them side by side, each with its window named.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will fix the purchase tag first." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -52,8 +55,18 @@ set up the ones that are missing.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, stop and tell the user to connect PaidSync.ai
-from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60
+If no PaidSync tools are available, do not just stop. Tell the user in one
+line what connecting gives them here: PaidSync lets Claude read this
+account's real numbers and make the fixes this skill names, each one after
+their yes. Then give the connect route that fits where they are:
+- Claude on the web, desktop or mobile: connect PaidSync.ai at
+  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+- Claude Code: run /mcp, choose paidsync and sign in.
+- Setup steps for every assistant:
+  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+Offer to run this skill as soon as they say it is connected. Until then,
+answer only what needs no account data, say it is general and not their
+numbers, and never invent a number.
 
 1. Call paidsync_context first. It returns the active accounts and the
    connected platforms.
@@ -104,8 +117,6 @@ Skip a platform that is not connected and say so.
    Confirm back in one line.
 5. Dates. Whether a tag is live or a pixel received events includes today.
    A count over a period ends on the last full day, and you name it.
-
-Close with "I will start the hunt." or "I will plan the set-up." and stop.
 
 ## Stage 1. The defect hunt
 
@@ -186,7 +197,7 @@ zero events while Google Ads still counts the same action means the two
 read different sources. Say the reading looks inconsistent, the call is
 Check first, and recommend checking it in Tag Manager Preview.
 
-Close with "I will fix <defect> first." Ask before stage 2.
+Close with one question: "Want me to prepare the repair for <defect> for your approval?"
 
 ## Stage 2. Repair or set-up plan
 
@@ -232,7 +243,7 @@ LinkedIn, Meta or offline uploads that PaidSync cannot make is listed as
 the exact change for the user to make in that platform. Every fix stays
 inside the limits from stage 0.
 
-Close with "I will stage <fix> first." Ask before stage 3.
+Close with one question: "Want to approve staging <fix> in Tag Manager?"
 
 ## Stage 3. Stage Tag Manager changes and apply the rest, only after a yes
 
@@ -261,7 +272,7 @@ yes.
 3. After applying, read each item back and show what the platform accepted and
 what it rejected. Never retry a partial failure blind.
 
-Close with "I will review the workspace." Ask before stage 4.
+Close with one question: "Want to approve publishing <workspace name> with <fix>?"
 
 ## Stage 4. Publish, only after a second yes
 
@@ -283,7 +294,7 @@ arrive. For a new GA4 event it then offers to mark it as a key event, after
 its own yes. It says "too early" or "cannot tell" when the days or volume
 are too few.
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <conversion name> in 7 days to see if the repair held?"
 
 ## Never
 

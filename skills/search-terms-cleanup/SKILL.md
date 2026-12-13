@@ -16,8 +16,10 @@ the approved changes applied, not a list for later.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -44,10 +46,11 @@ the approved changes applied, not a list for later.
   so first, propose no pause or block that rests on zero conversions, and
   point to the tracking-health skill.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will block 12 terms." When a follow-up
-  would help, add one question that carries a number from this run, never a
-  menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -59,8 +62,18 @@ the approved changes applied, not a list for later.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, stop and tell the user to connect PaidSync.ai
-from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60
+If no PaidSync tools are available, do not just stop. Tell the user in one
+line what connecting gives them here: PaidSync lets Claude read this
+account's real numbers and make the fixes this skill names, each one after
+their yes. Then give the connect route that fits where they are:
+- Claude on the web, desktop or mobile: connect PaidSync.ai at
+  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+- Claude Code: run /mcp, choose paidsync and sign in.
+- Setup steps for every assistant:
+  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+Offer to run this skill as soon as they say it is connected. Until then,
+answer only what needs no account data, say it is general and not their
+numbers, and never invent a number.
 
 1. Call paidsync_context first. It returns the active account and the
    connected platforms.
@@ -109,9 +122,6 @@ from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-33
    too few clicks to judge, and you say which. The cleanup reads 30 days,
    or the window the user names, such as the last 90 days for an account
    that has been paused.
-
-Close with "I will start the sort." or "I will start the cleanup." and
-stop.
 
 ## Stage 1. Read and sort the terms
 
@@ -187,7 +197,7 @@ Sanity check, before you conclude
    call is Check first, and tracking-health comes before any block.
 4. A term the stage 0 limits protect never goes in Block.
 
-Close with "I will review the buckets." Ask before stage 2.
+Close with one question: "Want me to prepare blocks for the wasteful terms in <account name> for your approval?"
 
 ## Stage 2. Propose the changes
 
@@ -229,7 +239,7 @@ Microsoft blocks. They are never bundled into one yes.
    block it would cover and say so.
 8. Leave out every term the stage 0 limits protect, and say which.
 
-Close with "I will approve the blocks." Ask before stage 3.
+Close with one question: "Want to approve applying the proposed blocks to <account name>?"
 
 ## Stage 3. Apply, one approved group at a time
 
@@ -285,7 +295,7 @@ for other edits in the same days, and names seasonality, conversion lag and
 sample size before saying a change worked. Otherwise it says "too early" or
 "cannot tell".
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <account name> in 7 days to see if the blocks held?"
 
 ## Never
 

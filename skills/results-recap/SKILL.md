@@ -15,8 +15,10 @@ why, what PaidSync changed, and the one thing to do next.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -43,10 +45,11 @@ why, what PaidSync changed, and the one thing to do next.
   so first, report no fall that rests on zero conversions, and point to the
   tracking-health skill.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will write the recap." When a follow-up
-  would help, add one question that carries a number from this run, never a
-  menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -58,8 +61,18 @@ why, what PaidSync changed, and the one thing to do next.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, stop and tell the user to connect PaidSync.ai
-from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60
+If no PaidSync tools are available, do not just stop. Tell the user in one
+line what connecting gives them here: PaidSync lets Claude read this
+account's real numbers and make the fixes this skill names, each one after
+their yes. Then give the connect route that fits where they are:
+- Claude on the web, desktop or mobile: connect PaidSync.ai at
+  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+- Claude Code: run /mcp, choose paidsync and sign in.
+- Setup steps for every assistant:
+  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+Offer to run this skill as soon as they say it is connected. Until then,
+answer only what needs no account data, say it is general and not their
+numbers, and never invent a number.
 
 1. Call paidsync_context first. It returns the active accounts and the
    connected platforms.
@@ -107,8 +120,6 @@ from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-33
    never today. Name both periods. The last days may still gain
    conversions, and the recap says so.
 
-Close with "I will build the recap." and stop.
-
 ## Stage 1. The numbers
 
 What the account shows
@@ -150,8 +161,6 @@ What the account shows
    include_campaigns: true for LinkedIn. A goal that exists but cannot be
    shown to receive is set up only, and the fall is Check first.
 
-Close with "I will write the recap." Ask before stage 2.
-
 ## Stage 2. The recap
 
 What I suggest
@@ -184,7 +193,7 @@ names, ids and internal notes.
    It is for the user, not the client: in a client recap, say the user
    shares the report's own link from Data Studio afterwards.
 
-Close with "I will save this recap." Ask before stage 3.
+Close with one question: "Want me to save the <period> recap as a reusable routine?"
 
 ## Stage 3. Keep it coming, only after a yes
 
@@ -215,7 +224,7 @@ yes.
 4. After applying, read each item back and show what the platform accepted and
 what it rejected. Never retry a partial failure blind.
 
-Close with "I will recap next period."
+Close with one suggestion the person can act on: "Want to run the saved recap for <next period> when its data is ready?"
 
 ## Never
 

@@ -10,14 +10,14 @@
     {
       "name": "paidsync",
       "displayName": "PaidSync",
-      "description": "Ten PaidSync ads skills for Claude Code: search terms cleanup, Meta audit, creative fatigue, campaign check on any platform, tracking health with set-up, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Runs on the PaidSync.ai connector from Claude's connector directory.",
-      "version": "1.0.6",
+      "description": "Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Eleven skills: a start-here guide, search terms cleanup, Meta audit, creative fatigue, campaign check, tracking health, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Claude is instructed to change an account only after your yes.",
+      "version": "1.0.7",
       "author": {
         "name": "PaidSync",
         "email": "support@paidsync.ai",
         "url": "https://paidsync.ai"
       },
-      "homepage": "https://paidsync.ai/connect/ads-to-claude-code",
+      "homepage": "https://paidsync.ai/connect",
       "keywords": [
         "google-ads",
         "meta-ads",

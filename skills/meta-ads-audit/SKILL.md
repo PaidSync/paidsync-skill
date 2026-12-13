@@ -16,8 +16,10 @@ changes nothing unless the user approves a specific fix.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -47,10 +49,11 @@ changes nothing unless the user approves a specific fix.
   displays images, as a link where it does not. Write "no picture returned"
   when none comes back, and never describe a picture you cannot see.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will fix Retargeting EU first." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -62,8 +65,18 @@ changes nothing unless the user approves a specific fix.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, stop and tell the user to connect PaidSync.ai
-from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60
+If no PaidSync tools are available, do not just stop. Tell the user in one
+line what connecting gives them here: PaidSync lets Claude read this
+account's real numbers and make the fixes this skill names, each one after
+their yes. Then give the connect route that fits where they are:
+- Claude on the web, desktop or mobile: connect PaidSync.ai at
+  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+- Claude Code: run /mcp, choose paidsync and sign in.
+- Setup steps for every assistant:
+  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+Offer to run this skill as soon as they say it is connected. Until then,
+answer only what needs no account data, say it is general and not their
+numbers, and never invent a number.
 
 1. Call paidsync_context first. It returns the active account and the
    connected platforms.
@@ -109,8 +122,6 @@ ones.
 4. Dates. The last 30 days, ending on the last full day, never today, and
    the last 14 days against the 14 before for creative. Name the last day.
 
-Close with "I will start the audit." and stop.
-
 ## Stage 1. Results and tracking
 
 What the account shows
@@ -129,9 +140,6 @@ What the account shows
 4. Attribution. get_fb_attribution_breakdown for the period, beside the
    reported numbers. Flag ad sets on a different attribution setting from
    the rest. Never add the windows together.
-
-Close with "I will fix <event name> first." or, when tracking holds,
-"I will keep the tracking." Ask before stage 2.
 
 ## Stage 2. Structure and delivery
 
@@ -156,8 +164,6 @@ What the account shows
    get_fb_performance_by_country for the period. Flag segments with spend
    and no results.
 
-Close with "I will fix <ad set name> first." Ask before stage 3.
-
 ## Stage 3. Creative
 
 What the account shows
@@ -174,7 +180,7 @@ What the account shows
    move, and handed to the creative-fatigue-scan skill. The audit does not
    call an ad tired.
 
-Close with "I will scan <ad name> next." Ask before stage 4.
+Close with one question: "Want me to prepare the fixes for <ad set name> for your approval?"
 
 ## Stage 4. Scorecard
 
@@ -191,7 +197,7 @@ or Check first), the evidence numbers, and the proposed fix. Sort by the
 spend each finding touches, largest first. Every fix stays inside the
 limits from stage 0.
 
-Close with "I will approve <fix> first." Ask before stage 5.
+Close with one question: "Want to approve applying <fix> to <ad set name>?"
 
 ## Stage 5. Apply, only after a yes
 
@@ -230,7 +236,7 @@ after, reads get_fb_account_activity for other edits in the same days, and
 names seasonality, conversion lag and sample size before saying a change
 worked. Otherwise it says "too early" or "cannot tell".
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <ad set name> in 7 days to see if the fix held?"
 
 ## Never
 
