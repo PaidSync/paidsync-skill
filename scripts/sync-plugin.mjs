@@ -19,6 +19,10 @@
  * connector that Claude's directory counts. So this plugin carries the skills only and the user
  * connects PaidSync.ai from Claude's connector directory. A .mcp.json here is drift.
  *
+ * 13 Dec 2026 (plugin 1.0.7, paidsync-ai #2107): the manifest now declares the connector in
+ * plugin.json mcpServers, like PaidSync/paidsync-ads-skills, so a claude.ai install brings it. Still
+ * no .mcp.json. GITHUB_ONLY skills (the start-here skill) live only in this copy and are kept.
+ *
  * Run:  node scripts/sync-plugin.mjs <paidsync-ai checkout> [git ref, default HEAD]
  *       node scripts/sync-plugin.mjs --check <paidsync-ai checkout> [ref]   exit 1 on any drift
  */
@@ -66,12 +70,15 @@ const SKILL_PATH = /^skills\/[a-z0-9][a-z0-9-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/
 for (const r of Object.keys(built)) if (r.startsWith('skills/') && !SKILL_PATH.test(r)) throw new Error(`the build carries ${r}, which is not a plain skill file path`);
 fs.rmSync(tmp, { recursive: true, force: true });
 for (const need of ['.claude-plugin/plugin.json', 'README.md']) if (!built[need]) throw new Error(`the build has no ${need}`);
-const DESCRIPTION = 'Ten PaidSync ads skills for Claude Code: search terms cleanup, Meta audit, creative fatigue, campaign check on any platform, tracking health with set-up, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Runs on the PaidSync.ai connector from Claude\'s connector directory.';
+const DESCRIPTION = 'Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Eleven skills: a start-here guide, search terms cleanup, Meta audit, creative fatigue, campaign check, tracking health, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Claude changes an account only after your yes.';
+const GITHUB_ONLY = ['skills/paidsync/SKILL.md'];
+const MANIFEST_EXTRA = { repository: 'https://github.com/PaidSync/paidsync-skill', license: 'MIT', privacyPolicyUrl: 'https://paidsync.ai/privacy', termsOfServiceUrl: 'https://paidsync.ai/terms', skills: './skills', mcpServers: { paidsync: { type: 'http', url: 'https://mcp.paidsync.ai/mcp' } }, supportUrl: 'https://github.com/PaidSync/paidsync-skill/issues' };
 
 // 2. What this repo must hold.
 const want = {};
 for (const [rel, data] of Object.entries(built)) if (rel.startsWith('skills/')) want[rel] = data;
-want['.claude-plugin/plugin.json'] = Buffer.from(JSON.stringify({ ...JSON.parse(built['.claude-plugin/plugin.json'].toString('utf8')), description: DESCRIPTION }, null, 2) + '\n');
+want['.claude-plugin/plugin.json'] = Buffer.from(JSON.stringify({ ...JSON.parse(built['.claude-plugin/plugin.json'].toString('utf8')), description: DESCRIPTION, ...MANIFEST_EXTRA }, null, 2) + '\n');
+for (const r of GITHUB_ONLY) if (fs.existsSync(path.join(ROOT, r))) want[r] = fs.readFileSync(path.join(ROOT, r));
 const { source: _served, ...plugin } = entry;
 want['.claude-plugin/marketplace.json'] = Buffer.from(JSON.stringify({
   name: served.name, owner: served.owner,
@@ -85,7 +92,7 @@ const skillLines = Object.keys(want).filter((r) => /^skills\/[^/]+\/SKILL\.md$/.
   return `- \`/${PLUGIN}:${f('name')}\`. ${f('description')}`;
 });
 const body = `## The skills\n\n${skillLines.join('\n')}`;
-const stamp = `The skills are byte-identical to the ones in ${entry.source.url} (version ${entry.version}, sha256 \`${entry.source.sha256}\`). This copy leaves out that build's own server connection on purpose, so Claude Code uses your PaidSync.ai connector.`;
+const stamp = `The ten task skills are byte-identical to the ones in ${entry.source.url} (version ${entry.version}, sha256 \`${entry.source.sha256}\`). The \`paidsync\` start-here skill exists only in this copy. This copy declares the PaidSync connector in \`.claude-plugin/plugin.json\` instead of a \`.mcp.json\` file.`;
 const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
 const [a, b] = [readme.indexOf(START), readme.indexOf(END)];
 if (a < 0 || b < a) throw new Error('README.md is missing the GEN:plugin-readme markers');
