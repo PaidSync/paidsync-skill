@@ -70,9 +70,9 @@ const SKILL_PATH = /^skills\/[a-z0-9][a-z0-9-]*(\/[A-Za-z0-9][A-Za-z0-9._-]*)+$/
 for (const r of Object.keys(built)) if (r.startsWith('skills/') && !SKILL_PATH.test(r)) throw new Error(`the build carries ${r}, which is not a plain skill file path`);
 fs.rmSync(tmp, { recursive: true, force: true });
 for (const need of ['.claude-plugin/plugin.json', 'README.md']) if (!built[need]) throw new Error(`the build has no ${need}`);
-const DESCRIPTION = 'Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Eleven skills: a start-here guide, search terms cleanup, Meta audit, creative fatigue, campaign check, tracking health, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Claude changes an account only after your yes.';
+const DESCRIPTION = 'Connects Claude to your own Google Ads, Meta, LinkedIn, TikTok, Microsoft Advertising and other ad accounts, plus GA4, Tag Manager, Search Console and Merchant Center, through the PaidSync connector it brings. Eleven skills: a start-here guide, search terms cleanup, Meta audit, creative fatigue, campaign check, tracking health, waste across channels, what needs attention, results recap, budget pacing and competitor ads. Claude is instructed to change an account only after your yes.';
 const GITHUB_ONLY = ['skills/paidsync/SKILL.md'];
-const MANIFEST_EXTRA = { repository: 'https://github.com/PaidSync/paidsync-skill', license: 'MIT', privacyPolicyUrl: 'https://paidsync.ai/privacy', termsOfServiceUrl: 'https://paidsync.ai/terms', skills: './skills', mcpServers: { paidsync: { type: 'http', url: 'https://mcp.paidsync.ai/mcp' } }, supportUrl: 'https://github.com/PaidSync/paidsync-skill/issues' };
+const MANIFEST_EXTRA = { homepage: 'https://paidsync.ai/connect', repository: 'https://github.com/PaidSync/paidsync-skill', license: 'MIT', privacyPolicyUrl: 'https://paidsync.ai/privacy', termsOfServiceUrl: 'https://paidsync.ai/terms', skills: './skills', mcpServers: { paidsync: { type: 'http', url: 'https://mcp.paidsync.ai/mcp' } }, supportUrl: 'https://github.com/PaidSync/paidsync-skill/issues' };
 
 // 2. What this repo must hold.
 const want = {};
