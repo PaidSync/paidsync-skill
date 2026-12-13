@@ -65,8 +65,18 @@ approvals, then delivery.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, stop and tell the user to connect PaidSync.ai
-from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60
+If no PaidSync tools are available, do not just stop. Tell the user in one
+line what connecting gives them here: PaidSync lets Claude read this
+account's real numbers and make the fixes this skill names, each one after
+their yes. Then give the connect route that fits where they are:
+- Claude on the web, desktop or mobile: connect PaidSync.ai at
+  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+- Claude Code: run /mcp, choose paidsync and sign in.
+- Setup steps for every assistant:
+  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+Offer to run this skill as soon as they say it is connected. Until then,
+answer only what needs no account data, say it is general and not their
+numbers, and never invent a number.
 
 1. Call paidsync_context first. It returns the active accounts and the
    connected platforms.
