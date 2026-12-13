@@ -83,7 +83,7 @@ const { source: _served, ...plugin } = entry;
 want['.claude-plugin/marketplace.json'] = Buffer.from(JSON.stringify({
   name: served.name, owner: served.owner,
   description: 'PaidSync\'s plugin marketplace for Claude Code, from the PaidSync/paidsync-skill GitHub repo.',
-  plugins: [{ ...plugin, description: DESCRIPTION, source: './' }],
+  plugins: [{ ...plugin, description: DESCRIPTION, homepage: MANIFEST_EXTRA.homepage, source: './' }],
 }, null, 2) + '\n');
 const skillLines = Object.keys(want).filter((r) => /^skills\/[^/]+\/SKILL\.md$/.test(r)).sort().map((r) => {
   const fm = want[r].toString('utf8').match(/^---\n([\s\S]*?)\n---/);
