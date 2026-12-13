@@ -30,7 +30,8 @@ specific action.
   keyword, search term and ad reports, where money is wasted with the fix
   worth the most first, a full account audit, conversion tracking checks,
   GA4 reports, and a Data Studio report link for sharing.
-- Change, always after a preview and the user's yes: pause or turn on
+- Change, only after the user's yes, with a preview first where the tool
+  offers one: pause or turn on
   campaigns, change budgets and bids, add keywords and negative keywords,
   write and create ads, build new campaigns on Google Ads, Meta, LinkedIn,
   TikTok and Microsoft, set up conversion tracking, and save repeatable
@@ -64,6 +65,7 @@ Do not refuse and stop. In your answer:
    - Claude Code: run /mcp, choose paidsync and sign in.
    - Setup steps for every assistant:
      https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+   Give each link exactly as written here.
 4. Offer to carry on with their question the moment they say it is
    connected, and do so without making them ask again.
 
