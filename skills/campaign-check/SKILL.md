@@ -16,8 +16,10 @@ approvals, then delivery.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -47,10 +49,11 @@ approvals, then delivery.
   displays images, as a link where it does not. Write "no picture returned"
   when none comes back, and never describe a picture you cannot see.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will fix Q4 Webinar first." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -118,8 +121,6 @@ Skip a platform that is not connected and say so.
    Status, approvals and limits are read as they are now, today included.
    Name both.
 
-Close with "I will check the accounts first." and stop.
-
 ## Stage 1. Account status, suspension and payment
 
 What the account shows
@@ -143,8 +144,6 @@ One table: platform, account, status, payment or spending limit,
 evidence, call. A disabled, suspended or unpaid account is Fix, with the
 platform's own route to resolve it, and every campaign check under it
 waits until the user has seen it.
-
-Close with "I will check the campaigns next." Ask before stage 2.
 
 ## Stage 2. Settings against the launch checklist
 
@@ -201,8 +200,6 @@ report is "not checked", never a pass.
 A checklist table per platform, ranked by spend: campaign, checks failed,
 evidence, call.
 
-Close with "I will check approvals next." Ask before stage 3.
-
 ## Stage 3. Approvals and disapprovals
 
 What the account shows
@@ -236,8 +233,6 @@ One table per platform: ad or keyword, campaign, status, the policy or
 reason in the platform's own words, the countries it applies to, whether
 it can be appealed, call. An appeal is never promised to win, and a
 rejection that no longer shows is "no longer returned", never "approved".
-
-Close with "I will check delivery next." Ask before stage 4.
 
 ## Stage 4. Delivery
 
@@ -280,7 +275,7 @@ tracking is attached, say the reading looks inconsistent. The call is
 Check first. A campaign that is running but getting worse results is not
 this skill's job: name the what-needs-attention skill.
 
-Close with "I will fix <campaign name> first." Ask before stage 5.
+Close with one question: "Want me to prepare the fix for <campaign name> for your approval?"
 
 ## Stage 5. Propose fixes
 
@@ -297,7 +292,7 @@ running ad. Budget amounts go to the budget-pacing skill and tracking
 fixes to the tracking-health skill. Every fix stays inside the limits
 from stage 0.
 
-Close with "I will approve <fix> first." Ask before stage 6.
+Close with one question: "Want to approve applying <fix> to <campaign name>?"
 
 ## Stage 6. Apply, only after a yes
 
@@ -337,7 +332,7 @@ returned as prior_snapshot. It reads get_operator_change_log for what
 PaidSync changed. It says "too early" or "cannot tell" when the days are
 too few.
 
-Close with "I will check in 2 days."
+Close with one suggestion the person can act on: "Want to re-check <campaign name> in 2 days to see if the fix held?"
 
 ## Never
 

@@ -15,8 +15,10 @@ can judge, with each line handed to the skill that fixes it.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -43,10 +45,11 @@ can judge, with each line handed to the skill that fixes it.
   so first, call nothing on that platform waste, and point to the
   tracking-health skill.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will rank 4 channels." When a follow-up
-  would help, add one question that carries a number from this run, never a
-  menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -113,8 +116,6 @@ Skip a platform that is not connected and say so.
 
 This skill changes no ad account. It ranks the waste, and each fix runs in
 the skill named for it.
-
-Close with "I will start the scan." and stop.
 
 ## Stage 1. Read each channel
 
@@ -196,8 +197,6 @@ shown otherwise: the call is Check first for every line on it, handed to
 tracking-health. When two reads disagree widely on one line's spend, say
 the reading looks inconsistent and call it Check first.
 
-Close with "I will rank the waste." Ask before stage 2.
-
 ## Stage 2. The ranked list
 
 What I suggest
@@ -229,8 +228,7 @@ Each line goes to one skill.
   make in that platform.
 - Any line called Check first on tracking goes to tracking-health first.
 
-Close with "I will start with <the skill for the top line>." Ask which
-line to fix first, with one question that carries the top line's money.
+Close with one question naming the top line, its money and the next skill: "Want to investigate <top line and its money> with <the named skill> next?"
 
 ## Stage 3. Hand off, and save the goal only after a yes
 
@@ -260,7 +258,7 @@ reads get_operator_change_log for what PaidSync changed and the before and
 after, and names seasonality, conversion lag and sample size before saying
 the waste fell. Otherwise it says "too early" or "cannot tell".
 
-Close with "I will scan again in 30 days."
+Close with one suggestion the person can act on: "Want to re-scan <account name> in 30 days to see if the waste fell?"
 
 ## Never
 

@@ -15,8 +15,10 @@ only then propose a fix.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -43,10 +45,11 @@ only then propose a fix.
   so first, propose no change that rests on zero conversions, and point to
   the tracking-health skill.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will split the leads drop." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -114,8 +117,6 @@ Skip a platform that is not connected and say so.
    end on the last full day, never today, and you name them. The
    conversion lag is 7 days unless the user gives another.
 
-Close with "I will confirm the drop." and stop.
-
 ## Stage 1. Is the drop real
 
 What the account shows
@@ -159,8 +160,6 @@ When nothing that moved is real, say so plainly, list what moved inside
 its normal range, and offer the results-recap skill instead of
 going on.
 
-Close with "I will split the <metric> drop." Ask before stage 2.
-
 ## Stage 2. Where it moved
 
 What the account shows
@@ -199,8 +198,6 @@ Sanity check, before you conclude
 When clicks hold and conversions fall to zero from one day to the next,
 treat it as tracking until shown otherwise. The call is Check first, and
 stage 3 checks tracking before anything else.
-
-Close with "I will look for what changed." Ask before stage 3.
 
 ## Stage 3. What changed
 
@@ -263,7 +260,7 @@ made it and the tool that showed it), how much of the drop it explains, and
 call. When two causes overlap in time, say this data cannot tell them
 apart.
 
-Close with "I will propose a fix for <cause>." Ask before stage 4.
+Close with one question: "Want me to prepare a fix for <cause> for your approval?"
 
 ## Stage 4. Propose the fix
 
@@ -285,7 +282,7 @@ from stage 0.
 - A Microsoft Advertising campaign to turn back on is listed as the exact
   change for the user to make in Microsoft Advertising.
 
-Close with "I will approve <fix> first." Ask before stage 5.
+Close with one question: "Want to approve applying <fix> to <account name>?"
 
 ## Stage 5. Apply, only after a yes
 
@@ -321,7 +318,7 @@ get_ms_change_history for other edits in the same days, and names
 seasonality, conversion lag and sample size before saying a change worked.
 Otherwise it says "too early" or "cannot tell".
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <metric> in 7 days to see if the fix held?"
 
 ## Never
 

@@ -17,8 +17,10 @@ and never calls an ad fatigued.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -48,10 +50,11 @@ and never calls an ad fatigued.
   displays images, as a link where it does not. Write "no picture returned"
   when none comes back, and never describe a picture you cannot see.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will replace Summer Promo first." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -106,8 +109,6 @@ from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-33
 4. Dates. The last 14 days, ending on the last full day, never today,
    against the 14 days before. Name the last day.
 
-Close with "I will start the scan." and stop.
-
 ## Stage 1. The trend screen
 
 What the account shows
@@ -155,7 +156,7 @@ launch is Check first: "delivery may have been limited", never a pause.
 Read get_fb_account_activity for the last 14 days and name any budget,
 targeting, placement or objective edit that could explain a move.
 
-Close with "I will replace <ad name> first." Ask before stage 2.
+Close with one question: "Want me to prepare a replacement for <ad name> for your approval?"
 
 ## Stage 2. What to change and what to brief
 
@@ -178,8 +179,10 @@ One review table per approval group: ad or ad set and id, current
 state, proposed change, evidence, and how to undo it. Pauses and budget
 moves are separate groups.
 
-Close with "I will pause <ad name>." or the first brief. Ask before
-stage 3.
+When there is a proposed pause or budget move, close with one yes-question
+naming that exact change and its ad or ad set. Ask separately for each
+approval group. When there is only a brief, close with one question:
+"Want to create a replacement for <ad name> from this brief?"
 
 ## Stage 3. Apply, only after a yes
 
@@ -215,7 +218,7 @@ after, reads get_fb_account_activity for other edits in the same days, and
 names seasonality, conversion lag and sample size before saying a change
 worked. Otherwise it says "too early" or "cannot tell".
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <ad name> in 7 days to see if the change held?"
 
 ## Never
 

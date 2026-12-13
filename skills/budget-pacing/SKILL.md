@@ -16,8 +16,10 @@ it, each change applied only on its own yes.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -44,10 +46,11 @@ it, each change applied only on its own yes.
   so first, move no money on results that rest on zero conversions, and
   point to the tracking-health skill.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will move 40 a day." When a follow-up
-  would help, add one question that carries a number from this run, never a
-  menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -136,9 +139,6 @@ Skip a platform that is not connected and say so.
    every day after it to the month end. Allocation reads the last 30 full
    days. Name the dates used.
 
-Close with "I will start the pacing check." or "I will start the
-allocation check." and stop.
-
 ## Stage 1. Where the month lands
 
 What the account shows
@@ -173,8 +173,6 @@ share of the budget, and a reading: On track, Over or Under.
 When nothing is switched on in an account, its month ends at spend so far.
 Say so, and propose no move for it: turning a campaign on is the user's
 choice, and this skill never does it.
-
-Close with "I will check each campaign." Ask before stage 2.
 
 ## Stage 2. Capped, out of demand, and what each channel returns
 
@@ -228,7 +226,7 @@ add, on the same searches, and it is an upper limit, never a forecast of
 conversions. PaidSync reads no such figure for other campaign types or
 platforms, so say "cannot tell" for them instead of a number.
 
-Close with "I will propose the moves." Ask before stage 3.
+Close with one question: "Want me to prepare the budget moves for <account name> for your approval?"
 
 ## Stage 3. Propose the changes
 
@@ -288,7 +286,7 @@ end before and after where it applies, and how to undo it (set it back to
 the current value). Each budget change, cap, rule and schedule is its own
 row and needs its own yes.
 
-Close with "I will approve <change> first." Ask before stage 4.
+Close with one question: "Want to approve applying <change> to <campaign name>?"
 
 ## Stage 4. Apply, only after a yes
 
@@ -345,7 +343,7 @@ get_ms_change_history for other edits in the same days, and names
 seasonality, conversion lag and sample size before saying a move worked.
 Otherwise it says "too early" or "cannot tell".
 
-Close with "I will check in 7 days."
+Close with one suggestion the person can act on: "Want to re-check <campaign name> in 7 days to see if the budget move held?"
 
 ## Never
 

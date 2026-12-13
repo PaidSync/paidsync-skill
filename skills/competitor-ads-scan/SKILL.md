@@ -16,8 +16,10 @@ their ads.
 
 ## How this skill runs
 
-- Run the stages in order. Finish a stage, show its result, then stop and
-  ask before starting the next one.
+- Run the stages in order. Run read-only stages straight through in the
+  same answer, showing each result. Stop and ask only before a stage that
+  proposes or applies a change to the account, or when only the person can
+  give what is needed, such as a target, budget or account choice.
 - Every number comes from a PaidSync tool call in this session. Never
   estimate one. When data is missing, say which data and carry on with what
   exists. Write "the account does not report this" instead of filling a gap.
@@ -37,10 +39,11 @@ their ads.
 - Never add up conversions across platforms or attribution windows. Show
   them side by side, each with its window named.
 - Show results as tables and ranked lists under clear headings.
-- End every stage with one action in first person, five words or fewer plus
-  the name it acts on, such as "I will brief the guarantee angle." When a
-  follow-up would help, add one question that carries a number from this
-  run, never a menu, and name the one next skill when another skill fits.
+- End the answer with the single most valuable next step as one
+  yes-question naming what it acts on. When a number from this run helps,
+  include it, never a menu, and name the one next skill when another
+  skill fits. After an applied change, suggest when the person should
+  re-check it; never promise a future check.
 - The limits the user sets in stage 0 bind every stage.
 - If a PaidSync reply says the request needs another plan, or that the
   account is at its free limit or out of tasks, stop calling PaidSync tools
@@ -103,8 +106,6 @@ from Claude's connector directory first: https://claude.ai/directory/9f9cc23d-33
    read today. An ad running for 30 days or more is "long-running"; 30 is a
    default the user can change.
 
-Close with "I will find their Pages." and stop.
-
 ## Stage 1. Find each competitor's ads
 
 What the account shows
@@ -145,8 +146,6 @@ countries searched rather than the Page, and give its
 meta_library_search_url when there is one. The call for that competitor is
 Check first.
 
-Close with "I will group the themes." Ask before stage 2.
-
 ## Stage 2. Themes and truths
 
 What the account shows
@@ -177,8 +176,6 @@ competitors use that the brand cannot back with a truth is listed as "do
 not follow". A long-running competitor ad is a hint that it pays for them,
 never proof.
 
-Close with "I will write the briefs." Ask before stage 3.
-
 ## Stage 3. Briefs
 
 What I suggest
@@ -197,7 +194,7 @@ not seen using. Each brief gives:
 The briefs create nothing. When creative-fatigue-scan or meta-ads-audit
 named an ad set that needs a new ad, say which brief fits it.
 
-Close with "I will save this scan monthly." Ask before stage 4.
+Close with one question: "Want me to save <brand name>'s competitor scan as a reusable routine?"
 
 ## Stage 4. Keep watch, only after a yes
 
@@ -224,7 +221,7 @@ yes.
 3. After applying, read each item back and show what the platform accepted and
 what it rejected. Never retry a partial failure blind.
 
-Close with "I will scan again next month."
+Close with one suggestion the person can act on: "Want to run <brand name>'s competitor scan next month?"
 
 ## Never
 
