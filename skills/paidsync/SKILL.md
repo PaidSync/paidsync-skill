@@ -78,7 +78,9 @@ something narrower:
 1. Call paidsync_context. It returns the connected platforms and accounts.
 2. If no ad platform is linked yet, do what PaidSync's reply says. When it
    shows a Connect card, run nothing else. When the user asks to connect a
-   platform, call connect_platform and give them the link it returns.
+   platform, call connect_platform and give them the link it returns. If
+   connect_platform is not on the tool list, find the connect step with
+   paidsync_context search.
 3. Run one quick read on the platform they asked about: for Google Ads
    get_wasted_spend_report (or get_performance_summary for how it did),
    for Meta get_fb_performance, for LinkedIn get_linkedin_performance; for
@@ -87,7 +89,9 @@ something narrower:
    several accounts on that platform and none named, these reports show
    the account with the most spend and name it; tell the user which
    account it is and offer to switch. Anything else with several
-   accounts: ask, never guess.
+   accounts: ask, never guess. If a report is not on the tool list, run it
+   by name through paidsync_read, and check its arguments with
+   paidsync_tool_detail first.
 4. Give the two or three findings that matter most, with the numbers the
    tool returned, then one next step as a yes-question.
 
