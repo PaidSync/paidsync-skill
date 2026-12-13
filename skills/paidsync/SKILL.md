@@ -85,7 +85,10 @@ something narrower:
    get_wasted_spend_report (or get_performance_summary for how it did),
    for Meta get_fb_performance, for LinkedIn get_linkedin_performance; for
    another platform, find its report with paidsync_context search. When
-   they named no platform and several are linked, ask which one. With
+   they named no platform, do not stop at a list of what PaidSync can do:
+   run get_performance_summary for the last 30 days on Google Ads if it is
+   linked, else on the first linked ad platform, and show that first
+   result, then offer the other platforms. With
    several accounts on that platform and none named, these reports show
    the account with the most spend and name it; tell the user which
    account it is and offer to switch. Anything else with several
