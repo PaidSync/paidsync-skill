@@ -2,7 +2,7 @@
 
 Ask Claude about your ads in plain words and get the answer from your real accounts. This plugin brings the PaidSync connector, which links Claude to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X and ChatGPT Ads accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, and eleven skills that tell Claude how to use it well: a start-here guide, then one skill per common question (wasted spend, search terms, why results dropped, a campaign that will not spend, tracking, Meta audits and tired creative, budget pacing, reports and competitor ads).
 
-It works in Claude on the web, desktop and mobile, and in Claude Code.
+It works in Claude on the web and desktop, and in Claude Code. The PaidSync connector itself also works in the Claude mobile app.
 
 ## Get started
 
@@ -13,7 +13,7 @@ It works in Claude on the web, desktop and mobile, and in Claude Code.
 /plugin install paidsync@paidsync
 ```
 
-2. **Sign in to PaidSync.** In Claude on the web, desktop or mobile, connect PaidSync.ai under Connectors ([directory page](https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin)). In Claude Code, run `/mcp`, choose `paidsync` and sign in. Then link the ad platforms you use. PaidSync has a free plan and paid plans. Setup steps for every assistant: [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin).
+2. **Sign in to PaidSync.** In Claude on the web or desktop, connect PaidSync.ai under Connectors ([directory page](https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin)). In Claude Code, run `/mcp`, choose `paidsync` and sign in. Then link the ad platforms you use. PaidSync has a free plan and paid plans. Setup steps for every assistant: [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin).
 3. **Ask a question**, for example "Why is my Google Ads CPA going up?", "Where am I wasting money?" or "Which Meta ads are tired?". Claude picks the skill.
 
 If you ask before PaidSync is connected, Claude tells you what connecting would add for that question and how to connect, and carries on once you have.

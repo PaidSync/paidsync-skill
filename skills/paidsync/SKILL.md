@@ -1,7 +1,7 @@
 ---
 name: paidsync
-description: Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA or cost per lead, falling ROAS, wasted spend, budgets, bids, search terms, tired creative, conversion tracking, reports, or launching a campaign. Says what PaidSync can do, connects it when it is missing, and gets a first answer from the real account.
-compatibility: Needs the PaidSync MCP server at https://mcp.paidsync.ai/mcp. Works in Claude on the web, desktop and mobile, and in Claude Code.
+description: Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA or cost per lead, falling ROAS, wasted spend, budgets, bids, search terms, tired creative, conversion tracking, reports, or launching a campaign. Says what PaidSync can do, helps connect it when it is missing, and once it is connected gets a first answer from the real account. A narrower PaidSync skill takes over when one fits the question.
+compatibility: Needs the PaidSync MCP server at https://mcp.paidsync.ai/mcp. Works in Claude on the web and desktop, and in Claude Code.
 metadata:
   publisher: PaidSync
   homepage: https://paidsync.ai
@@ -29,7 +29,8 @@ specific action.
 - Read and explain: account and performance summaries, campaign, ad group,
   keyword, search term and ad reports, where money is wasted with the fix
   worth the most first, a full account audit, conversion tracking checks,
-  GA4 reports, and a Data Studio report link for sharing.
+  GA4 reports, and a link that makes the user their own Data Studio report
+  copy, which they then set up and share.
 - Change, only after the user's yes, with a preview first where the tool
   offers one: pause or turn on
   campaigns, change budgets and bids, add keywords and negative keywords,
@@ -78,11 +79,15 @@ something narrower:
 2. If no ad platform is linked yet, do what PaidSync's reply says. When it
    shows a Connect card, run nothing else. When the user asks to connect a
    platform, call connect_platform and give them the link it returns.
-3. Run one quick read that answers their question, or, when they asked
-   nothing specific, get_wasted_spend_report for Google Ads or
-   get_account_summary for the account. With several accounts and none
-   named, PaidSync picks the one with the most spend and names it; tell
-   the user which account it is and offer to switch.
+3. Run one quick read on the platform they asked about: for Google Ads
+   get_wasted_spend_report (or get_performance_summary for how it did),
+   for Meta get_fb_performance, for LinkedIn get_linkedin_performance; for
+   another platform, find its report with paidsync_context search. When
+   they named no platform and several are linked, ask which one. With
+   several accounts on that platform and none named, these reports show
+   the account with the most spend and name it; tell the user which
+   account it is and offer to switch. Anything else with several
+   accounts: ask, never guess.
 4. Give the two or three findings that matter most, with the numbers the
    tool returned, then one next step as a yes-question.
 
