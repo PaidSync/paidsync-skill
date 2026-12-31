@@ -1,6 +1,6 @@
 # PaidSync plugin for Claude
 
-Ask Claude about your ads in plain words and get the answer from your real accounts. This plugin brings the PaidSync connector, which links Claude to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X and ChatGPT Ads accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, and eleven skills that tell Claude how to use it well: a start-here guide, then one skill per common question (wasted spend, search terms, why results dropped, a campaign that will not spend, tracking, Meta audits and tired creative, budget pacing, reports and competitor ads).
+Ask Claude about your ads in plain words and get the answer from your real accounts. This plugin brings the PaidSync connector, which links Claude to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X and ChatGPT Ads accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, and eleven skills that tell Claude how to use it well: a start-here guide, then one skill per common question (wasted spend, search terms, why results dropped, a campaign that will not spend, tracking, Meta audits and tired creative, budget pacing, reports and competitor ads). It also adds five commands and one agent for the jobs people start most.
 
 It works in Claude on the web and desktop, and in Claude Code. The PaidSync connector itself also works in the Claude mobile app.
 
@@ -14,9 +14,18 @@ It works in Claude on the web and desktop, and in Claude Code. The PaidSync conn
 ```
 
 2. **Sign in to PaidSync.** In Claude on the web or desktop, connect PaidSync.ai under Connectors ([directory page](https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin)). In Claude Code, run `/mcp`, choose `paidsync` and sign in. Then link the ad platforms you use. PaidSync has a free plan and paid plans. Setup steps for every assistant: [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin).
-3. **Ask a question**, for example "Why is my Google Ads CPA going up?", "Where am I wasting money?" or "Which Meta ads are tired?". Claude picks the skill.
+3. **Ask a question**, for example "Why is my Google Ads CPA going up?", "Where am I wasting money?" or "Which Meta ads are tired?". Claude picks the skill. Or start one of the commands below.
 
 If you ask before PaidSync is connected, Claude tells you what connecting would add for that question and how to connect, and carries on once you have.
+
+## The commands and the agent
+
+- `/paidsync:audit` audits a Google Ads or Meta account and ranks what to fix by the money at stake. Other platforms get a shorter check.
+- `/paidsync:connect` connects PaidSync and your ad accounts, then gets a first real result.
+- `/paidsync:launch` plans a new campaign and builds it switched off, after you approve the draft.
+- `/paidsync:wasted-spend` finds spend that brings no results and drafts the fixes.
+- `/paidsync:weekly-report` writes one weekly report across your Google Ads, Meta, Microsoft Advertising and LinkedIn accounts.
+- In Claude Code and Cowork, the `performance-marketer` agent does a long review across several accounts and returns ranked findings with drafted fixes. Ask for a performance marketer to start it. It is instructed to read and propose only, and to leave every change to your main conversation, after your yes.
 
 ## What the PaidSync connector in this plugin can do
 
@@ -38,9 +47,11 @@ If you already use the PaidSync.ai connector from Claude's directory, it is the 
 .claude-plugin/plugin.json        the plugin manifest, which declares the PaidSync connector
 .claude-plugin/marketplace.json   lets Claude Code install the plugin straight from this repo
 skills/                           the eleven skills, plain instructions with no scripts
+commands/                         the five commands, short instructions that start those skills
+agents/                           the performance marketer agent
 ```
 
-Everything the plugin adds is the connector above and the instructions in `skills/`; it runs no code on your machine. Read the skills before you install, as you should with any plugin.
+Everything the plugin adds is the connector above and the instructions in `skills/`, `commands/` and `agents/`; it runs no code on your machine. Read the skills before you install, as you should with any plugin.
 
 <!-- GEN:plugin-readme:start. Written by scripts/sync-plugin.mjs, do not edit by hand. -->
 ## The skills
