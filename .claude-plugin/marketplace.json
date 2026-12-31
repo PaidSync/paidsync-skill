@@ -1,0 +1,23 @@
+{
+  "name": "paidsync",
+  "owner": {
+    "name": "PaidSync",
+    "email": "support@paidsync.ai",
+    "url": "https://paidsync.ai"
+  },
+  "description": "PaidSync's plugin marketplace for Claude Code. The Claude plugin lives on the plugin-v1 branch of this repo.",
+  "plugins": [
+    {
+      "name": "paidsync",
+      "displayName": "PaidSync",
+      "description": "Connects Claude to your own ad and analytics accounts through the PaidSync connector, with skills, commands and an agent for the common jobs. Claude is instructed to change an account only after your yes.",
+      "category": "marketing",
+      "homepage": "https://paidsync.ai/connect",
+      "source": {
+        "source": "github",
+        "repo": "PaidSync/paidsync-skill",
+        "ref": "plugin-v1"
+      }
+    }
+  ]
+}
