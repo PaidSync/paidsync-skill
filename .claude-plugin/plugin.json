@@ -2,7 +2,7 @@
   "name": "paidsync",
   "displayName": "PaidSync",
   "version": "1.0.10",
-  "description": "Connect all your ad platforms to Claude with one ads connector (MCP): Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Microsoft Ads and five more, plus Google Analytics, Google Tag Manager, Search Console and Merchant Center. Commands and skills for paid media to audit, launch, cut wasted spend, pace budgets, check conversion tracking, study competitor ads and report. For PPC managers, marketers and agencies. Claude is instructed to change an account only after your yes.",
+  "description": "Connect all your ad platforms to Claude with one ads connector (MCP): Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Microsoft Ads and five more, plus Google Analytics, Google Tag Manager, Search Console and Merchant Center. Commands and skills for paid media audits, launches, wasted ad spend, budget pacing, conversion tracking, competitor ads and reporting. For PPC managers, marketers and agencies. Claude is instructed to change an account only after your yes.",
   "author": {
     "name": "PaidSync",
     "email": "support@paidsync.ai",
