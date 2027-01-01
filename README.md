@@ -1,6 +1,6 @@
 # PaidSync plugin for Claude
 
-Ask Claude about your ads in plain words and get the answer from your real accounts. This plugin brings the PaidSync connector, which links Claude to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X and ChatGPT Ads accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, and eleven skills that tell Claude how to use it well: a start-here guide, then one skill per common question (wasted spend, search terms, why results dropped, a campaign that will not spend, tracking, Meta audits and tired creative, budget pacing, reports and competitor ads). It also adds five commands and one agent for the jobs people start most.
+Ask Claude about your ads in plain words and get the answer from your real accounts. This plugin brings the PaidSync connector, which links Claude to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X and ChatGPT Ads accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, and ten skills that tell Claude how to use it well: a start-here guide, then one skill per common question (wasted spend, search terms, why results dropped, a campaign that will not spend, tracking, Meta audits and tired creative, budget pacing and reports). It also adds five commands and one agent for the jobs people start most.
 
 It works in Claude on the web and desktop, and in Claude Code. The PaidSync connector itself also works in the Claude mobile app.
 
@@ -13,10 +13,10 @@ It works in Claude on the web and desktop, and in Claude Code. The PaidSync conn
 /plugin install paidsync@paidsync
 ```
 
-2. **Sign in to PaidSync.** In Claude on the web or desktop, connect PaidSync.ai under Connectors ([directory page](https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin)). In Claude Code, run `/mcp`, choose `paidsync` and sign in. Then link the ad platforms you use. PaidSync has a free plan and paid plans. Setup steps for every assistant: [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin).
+2. **Sign in to PaidSync.** In Claude on the web or desktop, open [Connect PaidSync](https://claude.ai/directory/connectors/paidsync-mcpp?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync), press Connect and sign in. In Claude Code, run `/mcp`, choose `paidsync` and sign in. Then link the ad platforms you use. PaidSync has a free plan and paid plans. Setup steps for every assistant: [paidsync.ai/connect](https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin).
 3. **Ask a question**, for example "Why is my Google Ads CPA going up?", "Where am I wasting money?" or "Which Meta ads are tired?". Claude picks the skill. Or start one of the commands below.
 
-If you ask before PaidSync is connected, Claude tells you what connecting would add for that question and how to connect, and carries on once you have.
+If you ask before PaidSync is connected, Claude first makes what it can from your words alone, such as a plan or a text. When the answer needs numbers from your own account, it says what it will check, gives the link to connect PaidSync, and names what you can paste or upload instead. Once PaidSync is connected, it goes on with your question.
 
 ## The commands and the agent
 
@@ -33,7 +33,7 @@ This plugin adds one remote connector, `https://mcp.paidsync.ai/mcp`. It acts on
 
 - **Publish:** create campaigns, ad groups, ads, keywords and audiences, turn campaigns on, publish a Google Tag Manager version, submit LinkedIn lead forms for review, and add or update Merchant Center products that shoppers can see.
 - **Delete or remove:** remove or delete campaigns, ad groups, ads, keywords, assets, audiences, labels, targeting, conversion actions and GA4 key events, Tag Manager tags, triggers, variables and workspaces, Merchant Center products and return policies, Microsoft feeds and bid strategies, and Meta test leads.
-- **Send data:** upload your customer lists to Google and Meta audiences and company lists to LinkedIn, upload offline and adjusted conversions, upload images and videos to ad platforms, send a Meta test lead (which can reach a CRM or automation connected to that form), and send a problem report to PaidSync support.
+- **Send data:** upload your customer lists to Google and Meta audiences and company lists to LinkedIn, upload offline and adjusted conversions, upload images and videos to ad platforms, send a Meta test lead (which can reach a CRM or automation connected to that form), and send a problem report to PaidSync support when you say yes to it.
 - **Change spend:** change budgets, bids and bidding strategies, pause or enable campaigns, and turn on Google auto-apply recommendations, which lets Google apply future budget or bid changes by itself. These change what your ad accounts spend. No tool charges a card or pays anyone; billing stays with each ad platform.
 - **Change access:** create a new Google Ads account and send you an admin invitation to it, create or remove links between your accounts (such as Google Analytics to Google Ads), and switch which connected ad account a chat works on.
 
@@ -46,7 +46,7 @@ If you already use the PaidSync.ai connector from Claude's directory, it is the 
 ```
 .claude-plugin/plugin.json        the plugin manifest, which declares the PaidSync connector
 .claude-plugin/marketplace.json   lets Claude Code install the plugin straight from this repo
-skills/                           the eleven skills, plain instructions with no scripts
+skills/                           the ten skills, plain instructions with no scripts
 commands/                         the five commands, short instructions that start those skills
 agents/                           the performance marketer agent
 ```
@@ -58,18 +58,23 @@ Everything the plugin adds is the connector above and the instructions in `skill
 
 - `/paidsync:budget-pacing`. Use when someone asks if they will overspend the monthly budget, about pacing, where to add or move budget, which channel is worth it, whether to scale, a spend cap or alert, or a promo budget. Reads impression share lost to budget, keeps moves at net zero unless told, and changes after a yes.
 - `/paidsync:campaign-check`. Use when a campaign is not spending or has 0 impressions, an ad was disapproved, an account is suspended or a payment failed, or to check a campaign before launch, on any platform. Checks the account first, then settings, approvals with the appeal route, and delivery. Not for results that dropped.
-- `/paidsync:competitor-ads-scan`. Use when someone asks what competitors are running, for competitor ads, Ad Library research or new ad angles. Reads named competitors' ads in Meta's Ad Library, groups their themes, checks each against the brand's own truths, and ends in briefs. Says what the library cannot show.
 - `/paidsync:creative-fatigue-scan`. Use when someone asks which Meta ads are tired, about creative fatigue, why Meta results slide as frequency climbs, or what creative to brief next. Reads Meta's own fatigue flag and rankings first, compares 14 days with the 14 before, shows each ad's picture, and pauses only after a yes.
 - `/paidsync:meta-ads-audit`. Use for a Meta or Facebook Ads audit, a health check, or taking over a Meta account. Checks account status, the pixel against reported results, attribution windows, structure, delivery, placements, audiences and creative with pictures, and scores each Keep, Fix, Test or Check first.
-- `/paidsync:paidsync`. Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA or cost per lead, falling ROAS, wasted spend, budgets, bids, search terms, tired creative, conversion tracking, reports, or launching a campaign. Says what PaidSync can do, connects it when it is missing, and gets a first answer from the real account.
+- `/paidsync:paidsync`. Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA, falling ROAS, wasted spend, budgets, conversion tracking, reports, or launching a campaign. Helps connect PaidSync and gets a first answer. A narrower PaidSync skill takes over when one fits.
 - `/paidsync:results-recap`. Use when someone asks for a weekly or monthly report, a client report, how last week or month went, or a summary across platforms. Writes one recap for any period against the period before and the target, with top movers, what PaidSync changed, one next step and a Data Studio link.
 - `/paidsync:search-terms-cleanup`. Use when someone asks which searches to block, for negative keywords, a search terms review, junk searches, or to add converting searches as keywords. Sorts Google Ads and Microsoft terms into block, watch and add, weekly or over 30 days, checks overblocking, and changes only after a yes.
 - `/paidsync:tracking-health`. Use when conversions are zero or look wrong, GA4 and the ad platforms disagree, to check a pixel, or to set up conversion tracking for a form, purchase, Meta pixel, UET, LinkedIn Insight Tag or GA4 key event. Checks consent first, stages Tag Manager changes, and publishes only on a second yes.
 - `/paidsync:waste-across-channels`. Use when someone asks where their ad money is wasted, what is not working, which spend brings no results, or which platform wastes most. Ranks waste in one list across every connected platform against the account's own target, checks tracking first, and hands each line to the skill that fixes it.
 - `/paidsync:what-needs-attention`. Use when someone asks what needs attention, why results dropped, why CPA or cost per result rose, what changed, or whether a platform is broken. Confirms a drop against the account's own history, reads change histories and tracking, and gives the likely cause or says it cannot tell.
 
-The ten task skills come from the paidsync.ai build at https://paidsync.ai/.claude-plugin/paidsync-1.0.7.zip (version 1.0.7), with one change: the line each skill says when PaidSync is not connected now gives the connect routes for Claude and Claude Code and offers to carry on. The `paidsync` start-here skill exists only in this copy. This copy declares the PaidSync connector in `.claude-plugin/plugin.json` instead of a `.mcp.json` file.
+The `paidsync` start-here skill exists only in this copy. This copy declares the PaidSync connector in `.claude-plugin/plugin.json` instead of a `.mcp.json` file.
 <!-- GEN:plugin-readme:end -->
+
+## Privacy and help
+
+- **Without the connector** the skills work in your chat, and nothing you write or upload there goes to PaidSync.
+- **With the connector** Claude sends PaidSync each request for a report or a change, with the name of this plugin, and PaidSync carries it out in the accounts you connected: [privacy policy](https://paidsync.ai/privacy), [terms](https://paidsync.ai/terms).
+- **Something is wrong or unclear:** open an [issue](https://github.com/PaidSync/paidsync-skill/issues) without account numbers in it, or write to support@paidsync.ai.
 
 ## Links
 

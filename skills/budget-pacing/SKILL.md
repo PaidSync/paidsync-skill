@@ -20,9 +20,10 @@ it, each change applied only on its own yes.
   same answer, showing each result. Stop and ask only before a stage that
   proposes or applies a change to the account, or when only the person can
   give what is needed, such as a target, budget or account choice.
-- Every number comes from a PaidSync tool call in this session. Never
-  estimate one. When data is missing, say which data and carry on with what
-  exists. Write "the account does not report this" instead of filling a gap.
+- Every number comes from a PaidSync tool call in this session or from
+  data the user gave. Never estimate one. When data is missing, say which
+  data and carry on with what exists. Write "the account does not report
+  this" instead of filling a gap.
 - Before any finding, give one coverage line: what was read, what failed,
   and what the account does not report. A read that failed is "not checked",
   never a zero and never a pass. Never call a run complete while a read
@@ -62,18 +63,22 @@ it, each change applied only on its own yes.
 ## Connection
 
 This skill runs on the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
-If no PaidSync tools are available, do not just stop. Tell the user in one
-line what connecting gives them here: PaidSync lets Claude read this
-account's real numbers and make the fixes this skill names, each one after
-their yes. Then give the connect route that fits where they are:
-- Claude on the web, desktop or mobile: connect PaidSync.ai at
-  https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
-- Claude Code: run /mcp, choose paidsync and sign in.
-- Setup steps for every assistant:
-  https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
-Offer to run this skill as soon as they say it is connected. Until then,
-answer only what needs no account data, say it is general and not their
-numbers, and never invent a number.
+
+**PaidSync is not in this chat.** If a plan, text, tag, sum or how-to can be made from what they said, make it first, say what you assumed, and give the way in once, in the last line. If the answer needs numbers or settings from their own account and they gave no files or data, the first answer is only three short things, plus the one item this skill names below if it names one, then wait:
+
+- One sentence on what you will check for exactly this question once it is connected.
+- On its own line, unchanged: [Connect PaidSync](https://claude.ai/directory/connectors/paidsync-mcpp?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync). Then: press Connect and sign in, about a minute. In Claude Code, instead of the link: run `/mcp`, choose paidsync and sign in. Outside Claude: the setup guide below.
+- One sentence: or paste or upload the export or details needed, by name.
+
+When they say it is connected, go on with their question without being asked again. If PaidSync's tools are still not here, say so and ask them to switch PaidSync on for this chat, or to start a new chat with the same question. Never say you connected or tried to connect. No price, no urging, no praise. If only the ad platform is missing, follow PaidSync's reply.
+
+Setup guide: https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+
+**From files or pasted data:** work from them as far as they reach. Take each
+number by its column name and add up with code when it can run. What the data
+does not hold is "not checked". Give each change as steps to do by hand.
+
+**PaidSync is connected in this chat:**
 
 1. Call paidsync_context first. It returns the active accounts and the
    connected platforms.

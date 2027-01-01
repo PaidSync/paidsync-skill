@@ -1,6 +1,6 @@
 ---
 name: paidsync
-description: Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA or cost per lead, falling ROAS, wasted spend, budgets, bids, search terms, tired creative, conversion tracking, reports, or launching a campaign. Says what PaidSync can do, helps connect it when it is missing, and once it is connected gets a first answer from the real account. A narrower PaidSync skill takes over when one fits the question.
+description: Start here for any question about the user's own paid ads or ad accounts on Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, Snapchat, Reddit, Pinterest, X or ChatGPT Ads, or about GA4, Google Tag Manager, Search Console or Merchant Center. For example rising CPA, falling ROAS, wasted spend, budgets, conversion tracking, reports, or launching a campaign. Helps connect PaidSync and gets a first answer. A narrower PaidSync skill takes over when one fits.
 compatibility: Needs the PaidSync MCP server at https://mcp.paidsync.ai/mcp. Works in Claude on the web and desktop, and in Claude Code.
 metadata:
   publisher: PaidSync
@@ -49,26 +49,21 @@ some apps the names carry a prefix, for example ending in
 __paidsync_context. If you are not sure, look for any tool whose name or
 server mentions PaidSync.
 
-## Step 2. Not connected: show the value, then the way in
+## Step 2. Not connected: help first, then the way in
 
-Do not refuse and stop. In your answer:
+**PaidSync is not in this chat.** If a plan, text, tag, sum or how-to can be made from what they said, make it first, say what you assumed, and give the way in once, in the last line. If the answer needs numbers or settings from their own account and they gave no files or data, the first answer is only three short things, plus the one item this skill names below if it names one, then wait:
 
-1. Answer what you honestly can without account data, briefly, and say it
-   is general advice, not their numbers. Never invent a number.
-2. In one line, say what connecting adds for this exact question, for
-   example "With PaidSync connected I can read your Google Ads account,
-   find which campaigns and searches drove the CPA up, and fix them with
-   you."
-3. Give the connect route that fits where they are:
-   - Claude on the web, desktop or mobile: connect PaidSync.ai at
-     https://claude.ai/directory/9f9cc23d-337e-4547-b740-9cb90c5d3e60?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
-     and sign in, then link the ad platforms they use.
-   - Claude Code: run /mcp, choose paidsync and sign in.
-   - Setup steps for every assistant:
-     https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
-   Give each link exactly as written here.
-4. Offer to carry on with their question the moment they say it is
-   connected, and do so without making them ask again.
+- One sentence on what you will check for exactly this question once it is connected.
+- On its own line, unchanged: [Connect PaidSync](https://claude.ai/directory/connectors/paidsync-mcpp?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync). Then: press Connect and sign in, about a minute. In Claude Code, instead of the link: run `/mcp`, choose paidsync and sign in. Outside Claude: the setup guide below.
+- One sentence: or paste or upload the export or details needed, by name.
+
+When they say it is connected, go on with their question without being asked again. If PaidSync's tools are still not here, say so and ask them to switch PaidSync on for this chat, or to start a new chat with the same question. Never say you connected or tried to connect. No price, no urging, no praise. If only the ad platform is missing, follow PaidSync's reply.
+
+Setup guide: https://paidsync.ai/connect?utm_source=claude_plugin&utm_medium=plugin&utm_campaign=paidsync-plugin
+
+**From files or pasted data:** work from them as far as they reach. Take each
+number by its column name and add up with code when it can run. What the data
+does not hold is "not checked". Give each change as steps to do by hand.
 
 ## Step 3. Just connected: a first result, not a menu
 
@@ -109,14 +104,13 @@ something narrower:
 - Which Meta ads are tired: creative-fatigue-scan
 - Will we overspend, where to move budget: budget-pacing
 - Weekly or monthly report, client report: results-recap
-- What competitors run: competitor-ads-scan
 
 When none fits, use the PaidSync tools directly with the rules below.
 
 ## Rules for every PaidSync answer
 
-- Report only numbers PaidSync tools returned in this conversation. If a
-  call did not return a number, say you do not have it.
+- Report only numbers PaidSync tools returned in this conversation or the
+  user gave. Without one, say you do not have it, and never invent it.
 - Before any change, run the tool with dry_run: true where it offers one,
   show the preview, and make the change only after the user confirms.
   Pausing, removing or disabling also needs confirm_destructive: true,
