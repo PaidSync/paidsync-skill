@@ -14,7 +14,7 @@ This plugin brings one connector, PaidSync (`https://mcp.paidsync.ai/mcp`). Once
 - **Change what you spend:** change budgets, bids, bid targets and the spending limit of an account, pause campaigns and switch them on. Meta rules and Google auto-apply, once you turn them on, make later changes by themselves. No tool pays anyone or charges a card.
 - **Change access:** invite a person by email to your Meta Business or remove a person or partner from it, create a Google Ads account, link or unlink accounts of yours, and create keys that let your own server send data to Google Analytics or Microsoft Advertising.
 
-Claude is told to change something only when you ask for it. That is an instruction to Claude, not a lock. The full list, and what is asked before a change: [What the PaidSync connector in this plugin can do](#what-the-paidsync-connector-in-this-plugin-can-do).
+Claude is told to change something only when you ask for it. That is an instruction to Claude, not a lock. The full list, and what is asked before a change, is in [CONNECTOR.md](CONNECTOR.md).
 
 ## Get started
 
@@ -38,21 +38,6 @@ If you ask before PaidSync is connected, Claude first makes what it can from you
 - `/paidsync:wasted-spend` finds spend that brings no results and drafts the fixes.
 - `/paidsync:weekly-report` writes one weekly report across your Google Ads, Meta, Microsoft Advertising and LinkedIn accounts.
 - In Claude Code and Cowork, the `performance-marketer` agent does a long review across several accounts and returns ranked findings with drafted fixes. Ask for a performance marketer to start it. It is instructed to read and propose only, and to leave every change to your main conversation, after your yes.
-
-## What the PaidSync connector in this plugin can do
-
-This plugin adds one remote connector, `https://mcp.paidsync.ai/mcp`. It acts only on the accounts you connect to your PaidSync.ai account. Besides reading reports, its tools can:
-
-- **Publish:** create campaigns, ad groups, ad sets, ads, keywords, audiences and lead forms, turn an existing Facebook or Instagram post into an ad, copy Google campaigns into Microsoft Advertising, turn campaigns and ads on, publish a Google Tag Manager version, submit LinkedIn lead forms for review, and add or update Merchant Center products, shipping settings and return policies that shoppers can see.
-- **Delete or remove:** remove or delete campaigns, ad groups, ads, keywords, assets, audiences, labels, targeting, conversion actions and GA4 key events, Tag Manager tags, triggers, variables and workspaces, Merchant Center products and return policies, Microsoft feeds and bid strategies, and Meta test leads.
-- **Send data:** upload your customer lists to Google and Meta audiences and company lists to LinkedIn, upload offline and adjusted conversions, upload images and videos to ad platforms, send Microsoft an appeal for refused ads (an appeal cannot be taken back), send a Meta test lead (which can reach a CRM or automation connected to that form), and send a problem report to PaidSync support when you say yes to it.
-- **Change spend:** change budgets, bids and bidding strategies, pause or enable campaigns, ad sets and ads, set up Meta rules that pause ads or change budgets by themselves, and turn on Google auto-apply recommendations, which lets Google apply future budget or bid changes by itself. These change what your ad accounts spend. No tool charges a card or pays anyone; billing stays with each ad platform.
-- **Change access:** invite a person by email to the Meta Business that owns your ad account (Meta sends the email, and only after you approve it yourself), remove a person, a waiting invitation or a partner business from it, create a new Google Ads account (made under PaidSync's manager account, an admin invitation for you is requested from Google), create or remove links between your accounts (such as Google Analytics to Google Ads), create a secret key for a Google Analytics data stream or a Microsoft Advertising tag, register a Google Cloud project for the Merchant Center API, ask the owner of your PaidSync account to change which ad accounts PaidSync may change, keep one of your logins private inside your PaidSync team, disconnect Facebook from PaidSync, replace your private PaidSync address for receipts, and switch which connected ad account a chat works on.
-- **Anything else in Google Ads:** one general tool can create, change or remove most other Google Ads items, and set or lift the spending limit of an account. It is blocked from user access, manager links, billing setup and payments.
-
-Claude is instructed to make a change only when you ask for it. Many change tools show a preview first and run after you approve it, and pausing, removing or disabling usually needs your explicit confirmation; some tools have no preview, so Claude is instructed to tell you exactly what will change and wait for your go-ahead. A removal can also ask for PaidSync's own approval, as a form in the chat, an approval link, or the app's own Allow button. If you allow PaidSync tools to run without a prompt, no person confirms those calls unless PaidSync asks for its own approval. Details: https://paidsync.ai/security
-
-If you already use the PaidSync.ai connector from Claude's directory, it is the same server. Claude Code connects to one of the two, so you may be asked to sign in once more there.
 
 ## What is in this repo
 
