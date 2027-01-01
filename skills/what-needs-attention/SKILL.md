@@ -215,9 +215,10 @@ What the account shows
 
 1. Each platform's own change history, from 7 days before the first day to
    the end of the recent window. get_change_history for Google Ads, with
-   days covering that span, following next_page_token. Google keeps change
-   history for 30 days, so when the first day is older, say its changes
-   cannot be read there.
+   days covering that span, following next_page_token. A connected tool
+   reads the last 30 days; Google Ads itself shows two years. When the
+   first day is older, say its changes cannot be read here and that
+   Google Ads shows them under Change history.
    get_fb_account_activity for Meta, with since and until.
    get_ms_change_history for Microsoft, with start_date and end_date; a
    change can take about an hour to appear there. PaidSync does not read
