@@ -1,11 +1,15 @@
 ---
 name: paidsync-brand-workspace
-description: "Set up a brand workspace for PaidSync in this folder: a PAIDSYNC.md file with the brand, its ad accounts per platform, goals such as target CPA or ROAS, markets, currency and approval rules, so every session starts with the right accounts and targets. Use on first run in a client or brand folder, or to update it."
+description: "Keeps one client or brand per folder: writes a PAIDSYNC.md file with the brand, its ad accounts on each platform, goals such as target CPA or ROAS, markets, currency and limits for changes, so that every session starts in the right accounts. Use on the first run in a client folder, or to update the file."
+license: MIT
+compatibility: Needs the PaidSync MCP server at https://mcp.paidsync.ai/mcp.
+metadata:
+  publisher: PaidSync
+  homepage: https://paidsync.ai
+  version: "1.1"
 ---
 
 # Brand workspace
-
-Follow the core `paidsync` skill for the two rules that never change: orient with `paidsync_context` first, and draft every change for the user's approval before it runs.
 
 Agencies and multi-brand teams keep one folder per brand or client. A `PAIDSYNC.md` file at the folder root tells the agent which accounts and targets belong to this brand, so it never works in the wrong account.
 
@@ -36,11 +40,11 @@ Website: <url>
 - Currency: <code>
 
 ## Rules
-- Changes always need approval. Extra limits: <for example, never raise a budget more than 20 percent>
+- Limits for changes: <for example, never raise a budget more than 20 percent>
 ```
 
 Never write tokens, passwords or API keys into this file.
 
 ## Every session in this folder
 
-If `PAIDSYNC.md` exists, read it first, set the listed account on each platform before acting (see `paidsync-setup`), and judge results against its goals.
+If `PAIDSYNC.md` exists, read it first, use the listed account on each platform (see `paidsync-setup`), and judge results against its goals.

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.0
+
+- For Cursor and Grok Bot.
+- 19 skills, down from 26, and most of them longer. Nine are the current versions of the skills published at paidsync.ai/skills: `waste-across-channels`, `search-terms-cleanup`, `what-needs-attention`, `campaign-check`, `tracking-health`, `meta-ads-audit`, `creative-fatigue-scan`, `budget-pacing`, `results-recap`. They replace `wasted-spend-hunter`, `negative-keyword-triage`, `linkedin-campaign-qa`, `paidsync-optimize`, `paidsync-measurement` and `paidsync-cross-platform-report`.
+- Seven short platform skills became one, `paidsync-platforms`, which says what works on each platform and what does not. `paidsync-help` is now part of `paidsync-setup`.
+- The texts say exactly what has a preview, what has none, and that asking first is an instruction to the agent.
+- TikTok: Sales, Lead and App campaigns are planned here and created in TikTok Ads Manager, since TikTok ended the old way on 1 January 2027.
+- Facts of today: 770+ tools across 14 platforms, a free plan with 30 tasks a month and no card, and a live store entry.
+
+## 1.4.0
+
+- For Cursor and Grok Bot.
+- 19 skills, down from 26, and most of them longer. Nine are the current versions of the skills published at paidsync.ai/skills: `waste-across-channels`, `search-terms-cleanup`, `what-needs-attention`, `campaign-check`, `tracking-health`, `meta-ads-audit`, `creative-fatigue-scan`, `budget-pacing`, `results-recap`. They replace `wasted-spend-hunter`, `negative-keyword-triage`, `linkedin-campaign-qa`, `paidsync-optimize`, `paidsync-measurement` and `paidsync-cross-platform-report`.
+- Seven short platform skills became one, `paidsync-platforms`, which says what works on each platform and what does not. `paidsync-help` is now part of `paidsync-setup`.
+- The texts say exactly what has a preview, what has none, and that asking first is an instruction to the agent.
+- TikTok: Sales, Lead and App campaigns are planned here and created in TikTok Ads Manager, since TikTok ended the old way on 1 January 2027.
+- Facts of today: 770+ tools across 14 platforms, a free plan with 30 tasks a month and no card, and a live store entry.
+
 ## 1.3.2
 
 - Store description now leads with what the plugin does (campaign management, keyword research, ad copy, bidding) and names each ad platform; more search keywords.

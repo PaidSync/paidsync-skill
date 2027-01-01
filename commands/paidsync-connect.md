@@ -1,10 +1,11 @@
 ---
 name: paidsync-connect
-description: Connect PaidSync and your ad accounts, and pick the account to work in.
+description: Connect PaidSync and your ad accounts, then get a first real result.
 ---
 
 # Connect accounts
 
 1. Follow the `paidsync-setup` skill.
-2. Show what is connected now, connect any missing platform with its connect tool, and set the active account.
-3. If the user works with several brands, offer to create a `PAIDSYNC.md` brand workspace (`paidsync-brand-workspace`).
+2. Say in one line which platforms and accounts are linked. If one the user named is still missing, say what is missing and stop.
+3. Read one report from the account they chose.
+4. If they work for several brands, offer a `PAIDSYNC.md` file for this folder (`paidsync-brand-workspace`).

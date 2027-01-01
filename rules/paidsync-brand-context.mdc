@@ -6,8 +6,8 @@ alwaysApply: false
 If a `PAIDSYNC.md` file exists at the workspace root:
 
 1. Read it before any PaidSync work.
-2. Set the accounts it lists on each platform before reading or changing anything, and never act on an account it does not list without asking.
+2. Use the accounts it lists on each platform, and never act on an account it does not list without asking.
 3. Judge performance against its goals (target CPA or ROAS, budget) and markets.
-4. Follow its rules on top of PaidSync's own approval step.
+4. Keep to its limits for changes, on top of asking before each one.
 
 If it does not exist and the user works with more than one brand, offer to create it with the `paidsync-brand-workspace` skill.

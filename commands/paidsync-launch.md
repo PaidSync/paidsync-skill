@@ -1,11 +1,11 @@
 ---
 name: paidsync-launch
-description: Plan and launch a new ad campaign with PaidSync, built as a draft you approve before it goes live.
+description: Plan a new campaign and create it switched off, after you approve the draft.
 ---
 
 # Launch a campaign
 
-1. Follow the `paidsync-launch-campaign` skill: agree goal, budget, locations, audience or keywords, landing page and bid strategy first.
-2. For search campaigns, use `paidsync-keyword-research` for keywords and `paidsync-ad-copy` for the ads.
-3. Show the full draft and create it paused unless the user says to start it live.
-4. Read the campaign back and confirm every setting landed as drafted.
+1. Not connected: follow the `paidsync` skill, step 1, and stop there. The plan can still be made.
+2. Follow `paidsync-launch-campaign`. A new campaign always needs the account the user named.
+3. Show the whole draft with every setting and every ad. Create it only after the yes to that draft, paused or as a draft.
+4. Read it back, then follow `campaign-check`. Switching it on needs a yes of its own.

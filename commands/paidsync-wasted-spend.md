@@ -1,11 +1,11 @@
 ---
 name: paidsync-wasted-spend
-description: Find ad spend that is not converting with PaidSync and draft negatives and pauses for approval.
+description: Find ad spend that brings no results and draft the fixes.
 ---
 
 # Find wasted spend
 
-1. Call `paidsync_context` and confirm the account and date range (default: last 30 days).
-2. On Google Ads, follow `wasted-spend-hunter` and `negative-keyword-triage`. On Meta, LinkedIn, TikTok and the other platforms, follow `paidsync-optimize` to find ad sets and ads spending without results.
-3. Show the total spend each proposed change would stop.
-4. Apply only what the user approves, then read back the result.
+1. Not connected: follow the `paidsync` skill, step 1, and stop there.
+2. Follow `waste-across-channels`, show its ranked list and ask which line to work on first.
+3. Follow the skill it names for that line, with that skill's own preview and yes.
+4. Change nothing before the yes to that exact change, and read each change back.

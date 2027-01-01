@@ -1,16 +1,25 @@
-# PaidSync.ai for Cursor
+# PaidSync.ai for Cursor and Grok Bot
 
-Run your ad accounts from Cursor: audit, find wasted spend, launch campaigns and report across 14 ad and analytics platforms, with every change waiting for your approval.
+Ask about your ads in plain words and get the answer from your own accounts. PaidSync links Cursor and Grok Bot to Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, ChatGPT Ads, Snapchat, Reddit, Pinterest and X, plus GA4, Google Tag Manager, Search Console and Merchant Center. 19 skills tell the agent how to do the job well: what to read, how to judge it, and what to ask before it changes something.
 
-PaidSync connects Cursor to your own Google Ads, Meta (Facebook and Instagram), LinkedIn, TikTok, Microsoft Advertising, ChatGPT Ads, Snapchat, Reddit, Pinterest and X accounts, plus GA4, Google Tag Manager, Search Console and Merchant Center, through one hosted MCP server with 630+ tools.
+PaidSync has 770+ tools across these 14 platforms, behind one hosted server. A few that handle personal data, such as lead downloads and customer lists, are not offered in Cursor and Grok Bot.
 
-## Install in Cursor
+## Install
 
-1. Open **Customize** in the Cursor sidebar, search for **PaidSync.ai** and click **Install** (project or user scope). Until the listing is live, use the setup without the marketplace below.
-2. Cursor opens PaidSync's sign-in in your browser. Sign in, or create an account (the free plan needs no card), then connect the ad accounts you want to use.
-3. Ask something like "Find wasted spend in my Google Ads account this month."
+**From the store**
 
-**Without the marketplace.** Add PaidSync to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project, then open Cursor Settings, MCP, and sign in when Cursor asks:
+- **Cursor:** open **Customize**, search for **PaidSync.ai** and click **Install**. Or open [cursor.com/marketplace/paidsync](https://cursor.com/marketplace/paidsync).
+- **Grok Bot:** open [PaidSync.ai for Grok Bot](https://x.ai/bot/plugin/94646161) and press **Add to Grok Bot**, or search for it under **Connect apps** in the sidebar.
+
+The store entry is live. Today it brings the connection to PaidSync. The skills, commands, agent and rules below are in this repository.
+
+**With the skills, in Cursor:** remove the store entry first, so that the two do not load side by side. Then copy this repository and run **Developer: Reload Window**.
+
+```bash
+git clone https://github.com/PaidSync/paidsync-skill ~/.cursor/plugins/local/paidsync
+```
+
+**Only the connection, in one project:** add this to `.cursor/mcp.json`.
 
 ```json
 {
@@ -23,91 +32,117 @@ PaidSync connects Cursor to your own Google Ads, Meta (Facebook and Instagram), 
 }
 ```
 
-This gives you the PaidSync tools. The skills, slash commands, rules and agent below come with the plugin. Setup guide: https://paidsync.ai/connect/ads-to-cursor
+Then sign in to PaidSync when the browser opens, and link the ad accounts you want to use. PaidSync has a free plan with 30 tasks a month and no card. More: [pricing](https://paidsync.ai/pricing). Step by step: [paidsync.ai/connect/ads-to-cursor](https://paidsync.ai/connect/ads-to-cursor).
 
 ## Try asking
 
 ```text
 Audit my Google Ads account and rank the problems by money at stake.
-Find wasted spend across all my connected platforms for the last 30 days.
-Build one weekly report for Google, Meta and LinkedIn: spend, conversions, CPA and ROAS.
-Write new search ad headlines based on what already performs in my account.
-Check that my GA4 and Tag Manager conversion tracking is working.
+Where is my ad money wasted, on every platform I have linked?
+Why did my cost per lead go up?
+Write one weekly report for Google, Meta and LinkedIn.
+Are my conversions counted right?
 ```
 
-## What it can do
+## What is in it
 
-| Area | Capabilities |
+| Part | What |
 | --- | --- |
-| Audit and fix | Account audits, wasted spend, negative keywords, creative fatigue, LinkedIn campaign checks |
-| Build | Campaign plans and launches as drafts, keyword research, ad copy |
-| Report | One cross-platform report: spend, conversions, CPA and ROAS side by side, with what changed and why |
-| Tracking | Conversion tracking setup and checks across GA4, Google Tag Manager, Search Console and Merchant Center |
-| Platforms | Google Ads, Meta, LinkedIn, TikTok, Microsoft, ChatGPT Ads, Snapchat, Reddit, Pinterest, X |
-| Agencies | One `PAIDSYNC.md` brand workspace per client folder, so each session starts in the right accounts |
-
-## What the plugin adds
-
-| Component | What ships |
-| --- | --- |
-| MCP server | 1: `paidsync`, `https://mcp.paidsync.ai/mcp` (see `mcp.json`) |
-| Slash commands | 5: `/paidsync-audit`, `/paidsync-wasted-spend`, `/paidsync-weekly-report`, `/paidsync-launch`, `/paidsync-connect` |
-| Agent | 1: `paidsync-performance-marketer`, a senior performance marketer that drafts every change for your approval |
-| Rules | 2: `use-paidsync` (check connections, read before writing, approval for every change) and `paidsync-brand-context` (uses a `PAIDSYNC.md` file when the folder has one) |
-| Skills | 26, listed below |
+| Connection | `paidsync`, `https://mcp.paidsync.ai/mcp` (`mcp.json`) |
+| Skills | 19, listed below |
+| Commands | 5: `/paidsync-audit`, `/paidsync-wasted-spend`, `/paidsync-weekly-report`, `/paidsync-launch`, `/paidsync-connect` |
+| Agent | 1: `paidsync-performance-marketer`, for long reviews. It reads and proposes |
+| Rules | 2: `use-paidsync` and `paidsync-brand-context` |
 | Hooks, scripts, binaries | None |
 
-**Skills by job:**
-- Audit and fix: `paidsync-account-audit`, `meta-ads-audit`, `linkedin-campaign-qa`, `wasted-spend-hunter`, `negative-keyword-triage`, `creative-fatigue-scan`, `paidsync-optimize`
-- Build: `paidsync-launch-campaign`, `paidsync-keyword-research`, `paidsync-ad-copy`
-- Report and track: `paidsync-cross-platform-report`, `tracking-health`, `paidsync-measurement`, `paidsync-workflows`
-- Platforms: `paidsync-google-ads`, `paidsync-meta-ads`, `paidsync-linkedin-ads`, `paidsync-tiktok-ads`, `paidsync-microsoft-ads`, `paidsync-chatgpt-ads`, `paidsync-social-platforms` (Snapchat, Reddit, Pinterest, X)
-- Setup and help: `paidsync`, `paidsync-setup`, `paidsync-tool-discovery`, `paidsync-brand-workspace`, `paidsync-help`
+Commands, the agent and the rules are parts for Cursor. The connection and the skills are for both.
 
-## Network and execution surface
+**Start and connect**
 
-- **One network endpoint.** The plugin declares a single hosted HTTP MCP server, `https://mcp.paidsync.ai/mcp`. It bundles no local server and contacts no other host.
-- **OAuth in the browser, no keys.** You sign in to PaidSync in your browser. Each ad platform is then connected through that platform's own OAuth screen in the PaidSync dashboard. No API key, token or secret goes in the plugin, your config or the chat. Ad platform tokens are stored encrypted by PaidSync and never pass through the plugin.
-- **Nothing runs on your machine.** No hooks, scripts, binaries or background jobs. Skills, commands, rules and the agent are plain Markdown instructions. Both rules load only when the request is about advertising work.
-- **Changes wait for your approval.** Reads come first. Every change to an ad account is drafted and applies only after you approve it. Cursor also asks before it runs each PaidSync tool unless you turn on auto-run, most creates preview with a dry run first, and destructive operations need explicit confirmation.
-- **No payments.** PaidSync changes campaign settings only. It never moves money or processes payments; billing stays between you and each ad platform.
-- **One local file, on request.** The `paidsync-brand-workspace` skill writes a `PAIDSYNC.md` file (brand, account IDs, goals, rules) in your folder when you set up a brand workspace, and shows it to you. It never writes tokens, passwords or keys into it.
+| Skill | For |
+| --- | --- |
+| `paidsync` | The place to start: gets a first result and hands over to the skill that fits |
+| `paidsync-setup` | Sign in, link platforms, choose the account, plans and help |
+| `paidsync-platforms` | What works on each of the 14 platforms, and what does not |
+| `paidsync-tool-discovery` | Finds and runs any tool that is not on the short list |
 
-Details: [Security](https://paidsync.ai/security) · [Privacy](https://paidsync.ai/privacy) · [Terms](https://paidsync.ai/terms) · [SECURITY.md](SECURITY.md)
+**Find out what is wrong**
 
-## Use with Claude Code and Claude
+| Skill | For |
+| --- | --- |
+| `paidsync-account-audit` | One account, one list ranked by money |
+| `meta-ads-audit` | Facebook and Instagram account audit |
+| `what-needs-attention` | Why results dropped or cost per result rose |
+| `waste-across-channels` | Spend without a result on every linked platform, in one list |
+| `search-terms-cleanup` | Searches to block and searches to add, Google and Microsoft |
+| `creative-fatigue-scan` | Which Meta ads are wearing out |
+| `campaign-check` | Why a campaign does not run, and a check before launch |
+| `tracking-health` | Whether results are counted right, and setting up what is missing |
 
-The same skills work in Claude. Connect the PaidSync server first, then add the skills.
+**Plan and build**
 
-**Claude Code**
+| Skill | For |
+| --- | --- |
+| `paidsync-launch-campaign` | A whole campaign from a short brief, created switched off |
+| `paidsync-keyword-research` | Keywords the budget can carry |
+| `paidsync-ad-copy` | Ad text with every line counted |
+| `budget-pacing` | Month-end pace, where to move budget |
+
+**Report and repeat**
+
+| Skill | For |
+| --- | --- |
+| `results-recap` | Weekly, monthly or client report |
+| `paidsync-workflows` | Save a check once, run it with one sentence |
+| `paidsync-brand-workspace` | One folder for each client, with its accounts and goals |
+
+## What can be created, and where
+
+- **Google Ads, Meta, LinkedIn, Microsoft, ChatGPT Ads:** new campaigns, switched off or as drafts unless you ask for them live.
+- **TikTok:** Traffic, Reach, Video views and Engagement campaigns, paused. Sales, Lead generation and App campaigns are planned here and created in TikTok Ads Manager, since TikTok ended the old way on 1 January 2027.
+- **Snapchat, Reddit, Pinterest, X:** campaigns that exist are read and adjusted. New ones start in the platform's own ads manager.
+- **Search Console** is only read.
+
+## What can change your accounts
+
+- **Reading comes first.** The skills read, show the numbers and say what they would change.
+- **The agent is told to change something only when you ask, to show the old and the new value, and to wait for your yes.** That is an instruction to the agent, not a lock. The lock is your app's own approval step: Cursor asks before it runs a tool unless you let it run tools by itself, and Grok Bot shows an approval card when an action needs your OK. Keep that on for PaidSync.
+- **Previews.** Many change tools run as a preview first. Some have none and act on the first call, for example uploads, and edits of tags in a Google Tag Manager workspace. The agent is told to say exactly what will change before it calls one of those.
+- **Pausing, removing and disabling** usually need an extra confirmation in the call, which the agent is told to add only after your yes.
+- **Tag Manager:** edits stay in a workspace. Your site changes only when a version is published, which needs a yes of its own.
+- **No payments.** Budgets and bids change what you spend. PaidSync never charges a card or pays anyone for it. Billing stays between you and each platform.
+
+## Access and data
+
+- One address: `https://mcp.paidsync.ai/mcp`. No local server and no other host.
+- You sign in in the browser. Each platform is linked on its own screen; ChatGPT Ads is linked with its API key on PaidSync's page. No key, token or password goes into the plugin, your settings or the chat.
+- Nothing runs on your machine: skills, commands, rules and the agent are plain text.
+- One file, only when you ask for it: `paidsync-brand-workspace` writes a `PAIDSYNC.md` with accounts, goals and limits into your folder and shows it to you. Never a password or a key.
+
+[Security](https://paidsync.ai/security) · [Privacy](https://paidsync.ai/privacy) · [Terms](https://paidsync.ai/terms) · [SECURITY.md](SECURITY.md) · [Test path for reviewers](REVIEW.md)
+
+## One platform only?
+
+Smaller plugins with deeper skills for one platform: [Google Ads](https://github.com/PaidSync/paidsync-google-ads-cursor-plugin), [Meta Ads](https://github.com/PaidSync/paidsync-meta-ads-cursor-plugin), [LinkedIn Ads](https://github.com/PaidSync/paidsync-linkedin-ads-cursor-plugin), [TikTok Ads](https://github.com/PaidSync/paidsync-tiktok-ads-cursor-plugin), [Microsoft Ads](https://github.com/PaidSync/paidsync-microsoft-ads-cursor-plugin).
+
+## In Claude
+
+Claude has its own version of this plugin. In Claude Code:
+
 ```
-claude mcp add --transport http paidsync https://mcp.paidsync.ai/mcp
-cp -r skills/paidsync ~/.claude/skills/paidsync
+/plugin marketplace add PaidSync/paidsync-skill
+/plugin install paidsync@paidsync
 ```
-Run `/mcp` in Claude Code to sign in. Copy any other folder under `skills/` the same way, or place skills in a project at `.claude/skills/`.
 
-**claude.ai (Pro, Max, Team, Enterprise with code execution)**
-Zip the `skills/paidsync` folder and upload it under Settings, Features, Skills.
+Every other app: [paidsync.ai/connect](https://paidsync.ai/connect).
 
-**Claude API**
-Upload the `skills/paidsync` folder through the Skills API (`/v1/skills`).
+## Help
 
-Claude loads each skill's name and description at startup and reads the full `SKILL.md` only when a request matches, then `REFERENCE.md` only when it needs the full platform list or examples. This keeps the context light.
-
-## For reviewers
-
-See [REVIEW.md](REVIEW.md) for a short test path: install, sign in, and three read-only things to try.
-
-## Links and support
-
-- Product: https://paidsync.ai
-- Documentation: https://paidsync.ai/docs
-- Connect to Cursor: https://paidsync.ai/connect/ads-to-cursor
-- Security: https://paidsync.ai/security
-- Privacy: https://paidsync.ai/privacy
-- Terms: https://paidsync.ai/terms
+- Guides: https://paidsync.ai/docs
 - Support: support@paidsync.ai
-- Issues: https://github.com/PaidSync/paidsync-skill/issues
+- Issues: https://github.com/PaidSync/paidsync-skill/issues (no account numbers, please)
+
+PaidSync is an independent product, not made, sponsored or endorsed by the platforms named here. Their names belong to their owners and are used only to say what the plugin works with.
 
 ## License
 
